@@ -1,0 +1,35 @@
+---
+title: "Document Management Overview"
+description: "Document management in LoanForge covers the complete lifecycle: upload → classify → verify → store → generate → sign. Documents are stored in Azure Blob Storage with tenant-prefixed isolation."
+---
+
+## Overview
+Document management in LoanForge covers the complete lifecycle: upload → classify → verify → store → generate → sign. Documents are stored in Azure Blob Storage with tenant-prefixed isolation.
+
+## Document Lifecycle
+```
+Borrower uploads file(s)
+    ↓
+[1] Storage — Azure Blob: loan-documents/{tenantId}/{appId}/{file}
+    ↓
+[2] AI Classification — GPT-4o vision identifies document type
+    ↓
+[3] AI Verification — validates dates, names, amounts, freshness
+    ↓
+[4] Condition Matching — AI matches to outstanding conditions
+    ↓
+[5] LO Review — confirms classification and verification
+    ↓
+[6] Loan File — document approved and added to loan file
+```
+
+## Storage Containers
+| Container | Purpose |
+|-----------|---------|
+| `loan-documents` | Borrower uploads |
+| `generated-documents` | QuestPDF-generated PDFs |
+| `signatures` | Captured signature images |
+
+## Related Documentation
+- [Document Upload](../borrower-workflows/document-upload.md) | [AI Classification](../ai-intelligence/classification-verification.md) | [Blob Storage](../integrations/azure-blob-storage.md)
+

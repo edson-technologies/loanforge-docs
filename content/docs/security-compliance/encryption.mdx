@@ -1,0 +1,39 @@
+---
+title: "Encryption & Key Management"
+description: "LoanForge encrypts sensitive data using AES-256 with keys managed in Azure Key Vault. Additional protection provided by Azure SQL TDE (Transparent Data Encryption) and TLS for data in transit."
+---
+
+## Overview
+LoanForge encrypts sensitive data using AES-256 with keys managed in Azure Key Vault. Additional protection provided by Azure SQL TDE (Transparent Data Encryption) and TLS for data in transit.
+
+## Encryption Layers
+| Layer | Protection | Mechanism |
+|-------|-----------|-----------|
+| Transport | Data in transit | TLS 1.2+ on all endpoints |
+| Application | PII fields (SSN) | AES-256-CBC with Key Vault keys |
+| Database | Data at rest | Azure SQL TDE (automatic) |
+| Storage | Document files | Azure Blob encryption at rest |
+
+## Key Management
+| Key | Purpose | Storage |
+|-----|---------|---------|
+| `Encryption--SSNKey` | SSN field encryption | Azure Key Vault |
+| `Encryption--SignatureTokenKey` | Signature request tokens | Key Vault (or defaults to SSNKey) |
+
+### Key Generation
+```powershell
+$bytes = New-Object byte[] 32
+[System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+[Convert]::ToBase64String($bytes)
+```
+
+## SSN Encryption
+SSN values are encrypted before database storage:
+1. AES-256-CBC encryption with Key Vault key
+2. Encrypted value stored in database
+3. Decryption only when needed for display (masked) or processing
+4. Key rotation supported without re-encrypting existing data
+
+## Related Documentation
+- [Security Model](security-model.md) | [Environment Setup](../getting-started/environment-setup.md)
+

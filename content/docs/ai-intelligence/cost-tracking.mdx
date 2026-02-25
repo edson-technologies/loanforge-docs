@@ -1,0 +1,32 @@
+---
+title: "AI Cost Tracking & Budgeting"
+description: "Every AI API call is tracked per tenant. This enables per-tenant billing, cost visibility, and quota management."
+---
+
+## Overview
+Every AI API call is tracked per tenant. This enables per-tenant billing, cost visibility, and quota management.
+
+## Tracked Calls
+| Service | Cost Per Call | Use |
+|---------|-------------|-----|
+| Azure Document Intelligence | ~$0.01-0.05/page | OCR, layout extraction |
+| GPT-4o Vision | ~$0.01-0.03/image | Classification, verification, analysis |
+| GPT-4o Text | ~$0.003-0.01/call | Condition matching, memo generation |
+
+## Per-Tenant Tracking
+| Metric | Description |
+|--------|-------------|
+| Total API Calls | Count of all AI calls this period |
+| Total Cost | Dollar amount of AI processing |
+| Cost Per Loan | Average AI cost per funded loan |
+| Call Breakdown | By service type (DI, Vision, Text) |
+
+## Quotas
+Tenant-level quotas prevent runaway costs:
+- Monthly call limit (configurable by plan tier)
+- Warning at 80% of limit
+- Hard stop at 100% (or soft cap with overage charges)
+
+## Related Documentation
+- [Billing](../platform-operations/billing.md) | [Confidence Thresholds](confidence-thresholds.md)
+

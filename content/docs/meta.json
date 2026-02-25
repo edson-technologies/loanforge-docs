@@ -1,0 +1,19 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "getting-started",
+    "borrower-workflows",
+    "loan-officer-workflows",
+    "construction-management",
+    "admin-configuration",
+    "skiplogic-engine",
+    "document-management",
+    "marketplace",
+    "ai-intelligence",
+    "platform-operations",
+    "integrations",
+    "security-compliance",
+    "tools",
+    "reference"
+  ]
+}

@@ -1,0 +1,24 @@
+---
+title: "Document Generation (QuestPDF)"
+description: "LoanForge generates professional PDF documents using QuestPDF (server-side .NET library). This was chosen over browser-based rendering (Playwright) because Azure Functions Flex Consumption plans do..."
+---
+
+## Overview
+LoanForge generates professional PDF documents using QuestPDF (server-side .NET library). This was chosen over browser-based rendering (Playwright) because Azure Functions Flex Consumption plans don't support browser installations.
+
+## Generation Pipeline
+1. **Template loaded** from database (TemplateJson with blocks, merge fields)
+2. **Data context built** from application data (borrower, property, loan, branding)
+3. **Branding resolved** from tenant settings (logo, colors, company name)
+4. **Merge fields resolved** — `\{\{BorrowerName\}\}` → "Jane Smith"
+5. **QuestPDF renders** — template blocks → PDF pages
+6. **Multi-page support** — pages rendered sequentially with inherited headers/footers
+7. **PDF stored** in Azure Blob: `generated-documents/\{tenantId\}/\{appId\}/\{doc\}.pdf`
+8. **Record created** in `GeneratedDocuments` table
+
+## Batch Generation
+Multiple documents can be generated simultaneously for closing packages — all templates for a program rendered in parallel.
+
+## Related Documentation
+- [Template Builder](template-builder.md) | [E-Signature](../borrower-workflows/e-signature.md) | [Blob Storage](../integrations/azure-blob-storage.md)
+

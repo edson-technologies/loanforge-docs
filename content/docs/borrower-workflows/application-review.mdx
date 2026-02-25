@@ -1,0 +1,39 @@
+---
+title: "Application Review & Submission"
+description: "The review page presents a complete summary of the borrower's application before submission. Every field from the application is displayed for final verification. Borrowers can edit any section bef..."
+---
+
+
+## Overview
+
+The review page presents a complete summary of the borrower's application before submission. Every field from the application is displayed for final verification. Borrowers can edit any section before submitting.
+
+---
+
+## Review Sections
+
+1. **Selected Program** — loan program and key terms
+2. **Borrower Information** — personal details, entity info (masked SSN)
+3. **Property Details** — address, type, value, program-specific fields
+4. **Rehab Budget** (if applicable) — line items, totals
+5. **Track Record** (if applicable) — experience summary
+6. **Estimated Terms** — preliminary rate, LTV, payment (from discovery results)
+
+---
+
+## Submission Process
+
+1. Borrower reviews all sections
+2. Acknowledges consent/disclosure statements
+3. Clicks "Submit Application"
+4. Application record created in database with status "New"
+5. LO receives notification of new application
+6. Borrower redirected to `/application/complete`
+
+---
+
+## Related Documentation
+
+- [Application Complete](application-complete.md) — post-submission
+- [LO Application Detail](../loan-officer-workflows/application-detail.md) — what the LO sees
+

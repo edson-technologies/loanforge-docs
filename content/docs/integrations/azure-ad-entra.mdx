@@ -1,0 +1,56 @@
+---
+title: "Azure AD / Entra ID Integration"
+description: "LoanForge uses Microsoft Entra ID (Azure AD) for all authentication. Two app registrations exist: one for the API (resource server) and one for the frontend (client). JWT tokens issued by Entra ID ..."
+---
+
+
+## Overview
+
+LoanForge uses Microsoft Entra ID (Azure AD) for all authentication. Two app registrations exist: one for the API (resource server) and one for the frontend (client). JWT tokens issued by Entra ID are validated by the API middleware.
+
+---
+
+## App Registrations
+
+### API Registration
+
+| Setting | Value |
+|---------|-------|
+| Name | LoanForge API |
+| Application ID URI | `api://fmlloanapp` (configurable) |
+| Supported account types | Single tenant |
+| Token version | v2.0 |
+| App roles defined | Admin, LoanOfficer, Processor, Borrower |
+
+### Frontend Registration
+
+| Setting | Value |
+|---------|-------|
+| Name | LoanForge Portal / Apply |
+| Redirect URIs | Tenant portal and apply domains + `/auth/callback` |
+| Supported account types | Single tenant |
+| API permissions | `api://fmlloanapp/access_as_user` |
+
+---
+
+## Configuration
+
+| Environment Variable | Purpose |
+|---------------------|---------|
+| `AzureAd__TenantId` | Your Entra ID tenant ID |
+| `AzureAd__ClientId` | API app registration client ID |
+| `AzureAd__Audience` | API identifier URI (defaults to `api://\{ClientId\}`) |
+
+---
+
+## Critical: Claim Mapping
+
+Azure AD v2.0 JWT tokens have claim remapping. See [Authentication Architecture](../security-compliance/authentication.md) for the full explanation of OID vs sub claim extraction.
+
+---
+
+## Related Documentation
+
+- [Authentication Architecture](../security-compliance/authentication.md)
+- [Azure Services Overview](azure-services.md)
+

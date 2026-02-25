@@ -1,0 +1,43 @@
+---
+title: "Feedback Collection & Model Improvement"
+description: "Every time a user corrects an AI decision, the correction is captured in the AIFeedback table. This gold data improves system prompts and eventually supports fine-tuning."
+---
+
+## Overview
+Every time a user corrects an AI decision, the correction is captured in the AIFeedback table. This gold data improves system prompts and eventually supports fine-tuning.
+
+## AIFeedback Table
+| Field | Description |
+|-------|-------------|
+| Id | Unique feedback ID |
+| TaskType | Which AI task was corrected |
+| AIOutput | What the AI produced |
+| HumanCorrection | What the human changed it to |
+| PromptVersion | Which prompt version produced the output |
+| Confidence | Original AI confidence score |
+| Timestamp | When the correction was made |
+| UserId | Who made the correction |
+
+## Feedback Loop
+```
+AI produces output → User reviews → User corrects (if wrong)
+    ↓
+Correction logged in AIFeedback
+    ↓
+Aggregated by TaskType + PromptVersion
+    ↓
+Patterns identified (common misclassifications, false positives)
+    ↓
+Prompt updated to address patterns
+    ↓
+New prompt version deployed → cycle repeats
+```
+
+## Metrics
+- Correction rate per task type (lower = better prompts)
+- Trend over time (should decrease as prompts improve)
+- Confidence calibration (does 90% confidence actually mean 90% accuracy?)
+
+## Related Documentation
+- [Prompt Management](prompt-management.md) | [Confidence Thresholds](confidence-thresholds.md) | [AI Overview](overview.md)
+

@@ -1,0 +1,34 @@
+---
+title: "Multi-Tenant Data Isolation"
+description: "LoanForge uses a shared database with TenantId column isolation. Every table containing tenant-scoped data has a `TenantId` column, and every query filters on it."
+---
+
+## Overview
+LoanForge uses a shared database with TenantId column isolation. Every table containing tenant-scoped data has a `TenantId` column, and every query filters on it.
+
+## Isolation Mechanism
+### Database Level
+- Single Azure SQL database shared across all tenants
+- Every tenant-scoped table has `TenantId NVARCHAR(450) NOT NULL`
+- Composite indexes include TenantId for query performance
+- No cross-tenant foreign keys
+
+### Application Level
+- `ITenantAccessor` provides current TenantId from middleware resolution
+- `BaseController` exposes TenantId to all controller actions
+- EF Core global query filters on key entities
+- Dapper queries with explicit `WHERE TenantId = @tenantId`
+
+### Verification
+Cross-tenant data leakage is prevented by:
+1. Middleware: rejects requests with no matching tenant
+2. Controller: BaseController ensures TenantId is always available
+3. Query: every data access includes TenantId filter
+4. Audit: TenantAuditLog captures all data access events
+
+## Why Shared Database?
+The shared database approach was chosen for cost efficiency — achieving 80-95% gross margins while maintaining security boundaries. Separate databases per tenant would increase infrastructure costs significantly without proportional security benefit, since the TenantId filtering is enforced at every layer.
+
+## Related Documentation
+- [Security Model](security-model.md) | [Audit Logging](audit-logging.md)
+

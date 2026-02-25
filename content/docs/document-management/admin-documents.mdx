@@ -1,0 +1,34 @@
+---
+title: "Document Administration"
+description: "Document administration manages the document framework: document type definitions, required document lists per program, upload policies, and retention rules."
+---
+
+## Overview
+Document administration manages the document framework: document type definitions, required document lists per program, upload policies, and retention rules.
+
+## Document Type Management
+| Property | Description |
+|----------|-------------|
+| Type Name | Human-readable name (e.g., "Bank Statement") |
+| Category | Grouping (Financial, Property, Identity, Entity, Legal, Construction) |
+| File Types Allowed | PDF, JPG, PNG, DOCX |
+| Max File Size | Per-type size limit (default 25MB) |
+| Freshness Window | How long the document remains valid |
+| AI Classification Enabled | Whether AI auto-classifies this type |
+
+## Upload Policies
+| Policy | Default | Description |
+|--------|---------|-------------|
+| Max File Size | 25 MB | Per-file upload limit |
+| Allowed Types | PDF, JPG, PNG, DOCX | Accepted file formats |
+| Virus Scanning | Enabled | Scan uploads for malware |
+| Duplicate Detection | Warning | Warn if similar file already uploaded |
+
+## Retention Rules
+- Active applications: documents retained indefinitely
+- Funded loans: retained per compliance requirements (typically 7+ years)
+- Withdrawn/denied: retained for audit period, then eligible for cleanup
+
+## Related Documentation
+- [Document Templates](document-templates.md) | [Needs Lists](../skiplogic-engine/needs-lists.md) | [Blob Storage](../integrations/azure-blob-storage.md)
+

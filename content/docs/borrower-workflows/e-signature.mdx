@@ -1,0 +1,48 @@
+---
+title: "Electronic Signature"
+description: "LoanForge's e-signature flow enables electronic signing of generated documents (commitment letters, disclosures, term sheets). Signature requests are delivered via Azure Communication Services emai..."
+---
+
+
+## Overview
+
+LoanForge's e-signature flow enables electronic signing of generated documents (commitment letters, disclosures, term sheets). Signature requests are delivered via Azure Communication Services email, and the signing interface captures the borrower's signature with a complete audit trail.
+
+---
+
+## Signature Flow
+
+### LO Side
+1. LO generates a document from a template (QuestPDF)
+2. LO initiates signature request on the generated document
+3. API creates a `DocumentSignature` record with a secure token
+4. Email sent to borrower with signing link: `apply.\{domain\}/sign?token=\{token\}`
+
+### Borrower Side
+5. Borrower clicks link in email
+6. Signing page loads document preview and signature capture area
+7. Borrower draws or types their signature
+8. Signature image stored in Azure Blob Storage (`signatures` container)
+9. `DocumentSignature` record updated with completion timestamp and signature reference
+10. Confirmation page shown; LO notified of completion
+
+---
+
+## Security
+
+| Element | Protection |
+|---------|-----------|
+| Signing token | Cryptographically random GUID, single-use |
+| Token expiry | Configurable (default: 72 hours) |
+| Signature storage | Azure Blob Storage, tenant-isolated |
+| Audit trail | IP address, timestamp, user agent logged |
+| Token key | AES encryption key in Azure Key Vault |
+
+---
+
+## Related Documentation
+
+- [Document Generation](../document-management/document-generation.md) — creating documents for signature
+- [Document Templates](../document-management/document-templates.md) — template builder
+- [Azure Communication Services](../integrations/azure-communication-services.md) — email delivery
+

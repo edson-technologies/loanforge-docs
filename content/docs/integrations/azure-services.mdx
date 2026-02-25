@@ -1,0 +1,49 @@
+---
+title: "Azure Services Overview"
+description: "LoanForge runs on a comprehensive Azure stack. Each service has a specific role in the platform, and all are configured through environment variables in Azure App Service."
+---
+
+
+## Overview
+
+LoanForge runs on a comprehensive Azure stack. Each service has a specific role in the platform, and all are configured through environment variables in Azure App Service.
+
+---
+
+## Service Map
+
+| Service | Role | Configuration |
+|---------|------|--------------|
+| **Azure SQL Database** | Multi-tenant data storage (131 tables) | `ConnectionStrings__DefaultConnection` |
+| **Azure Blob Storage** | Document storage (uploads, generated PDFs, signatures) | `Storage__ConnectionString` |
+| **Azure Communication Services** | Transactional email delivery | `AzureCommunicationServices__ConnectionString` |
+| **Azure Document Intelligence** | OCR and document layout extraction | `DocumentIntelligence__Endpoint` |
+| **Azure OpenAI** | GPT-4o for AI pipeline (classification, verification, underwriting) | Configured in AI service settings |
+| **Azure Key Vault** | Secret management (encryption keys, connection strings) | `KeyVault__VaultUri` |
+| **Azure Maps** | Address autocomplete and geocoding | Configured in Apply app |
+| **Azure Functions** | Background automation (follow-ups, notifications) | Separate Azure Function App |
+| **Azure Static Web Apps** | Frontend hosting (Portal, Apply, Docs) | Separate SWA resources |
+| **Azure Entra ID** | Authentication and identity management | `AzureAd__TenantId`, `AzureAd__ClientId` |
+
+---
+
+## Resource Naming
+
+| Resource | Name | Resource Group |
+|----------|------|---------------|
+| API App Service | `LoanForge-api` | `LoanForge` |
+| App Service Plan | `LoanForge-plan` (Premium P0v3, Linux) | `LoanForge` |
+| API Domain | `api.edsontechnologies.com` | — |
+
+---
+
+## Related Documentation
+
+Individual service configuration guides:
+- [Azure AD / Entra ID](azure-ad-entra.md)
+- [Azure Communication Services](azure-communication-services.md)
+- [Azure Document Intelligence](azure-document-intelligence.md)
+- [Azure Blob Storage](azure-blob-storage.md)
+- [Azure Maps](azure-maps.md)
+- [Environment Setup](../getting-started/environment-setup.md)
+

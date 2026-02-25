@@ -1,0 +1,48 @@
+---
+title: "skipLogic™ Engine Overview"
+description: "skipLogic™ is LoanForge's proprietary discovery engine and registered USPTO trademark. It implements a 2-phase security architecture that is the core competitive advantage of the platform:"
+---
+
+## Overview
+skipLogic™ is LoanForge's proprietary discovery engine and registered USPTO trademark. It implements a 2-phase security architecture that is the core competitive advantage of the platform:
+
+- **Phase 1 (Unauthenticated):** Program matching, experience assessment, property evaluation — zero PII collected
+- **Phase 2 (Authenticated):** PII collection, income verification, asset documentation, SSN processing, underwriting, document generation
+
+This separation is not just a UX choice — it's a fundamental security architecture. Borrowers discover qualifying programs without creating accounts or sharing sensitive data. Competitors with traditional linear application forms cannot retrofit this — they'd have to rebuild from scratch.
+
+## Architecture
+```
+Borrower visits apply.{domain}.com
+    ↓
+[Phase 1] skipLogic™ Discovery
+    → 169 questions with conditional routing
+    → 7 loan programs evaluated in real-time
+    → Program results with rate estimates
+    → ZERO PII collected or stored
+    ↓
+[Phase 2] Authenticated Application
+    → Account creation via Entra ID
+    → PII collection (encrypted)
+    → Document upload + AI classification
+    → E-signature
+    → Submission to LO pipeline
+```
+
+## Configuration Modules
+| Module | Route | Purpose |
+|--------|-------|---------|
+| [Questions](questions.md) | `/ildp/questions` | Manage discovery questions |
+| [Routing](routing.md) | `/ildp/routing` | Conditional show/hide logic |
+| [Rates](rates.md) | `/ildp/rates` | Rate/pricing configuration |
+| [Thresholds](thresholds.md) | `/ildp/thresholds` | Program eligibility criteria |
+| [Needs Lists](needs-lists.md) | `/ildp/needs` | Required documents per program |
+| [Suggestions](suggestions.md) | `/ildp/suggestions` | AI optimization recommendations |
+| [Field Key Policies](field-key-policies.md) | `/ildp/docs` | Returning borrower field reuse |
+
+## The Moat
+Legacy lending platforms bolt AI onto existing linear workflows. LoanForge is built the other way: AI is the foundation, and the UI is the interface to it. The skipLogic™ engine is the core IP — the question routing logic, the conditional rules, the program matching algorithms, and the AI enhancements (Phase 6) that predict qualifying programs after just 3-4 answers.
+
+## Related Documentation
+- [Discovery Flow (Borrower)](../borrower-workflows/discovery-flow.md) | [Marketplace](../marketplace/overview.md)
+

@@ -1,0 +1,38 @@
+---
+title: "Field Key Policies & Returning Borrower Reuse"
+description: "Field Key Policies control which discovery answers can be reused for returning borrowers and for how long. The system currently has 124 policies across 58 reusable fields in 6 categories."
+---
+
+## Overview
+Field Key Policies control which discovery answers can be reused for returning borrowers and for how long. The system currently has 124 policies across 58 reusable fields in 6 categories.
+
+## Policy Structure
+| Field | Description |
+|-------|-------------|
+| FieldKey | The discovery question field identifier |
+| Category | Grouping (Identity, Financial, Property, Experience, Preferences, Contact) |
+| StalenessWindow | How long the answer remains valid (days) |
+| IsReusable | Whether this field can be pre-filled for returning borrowers |
+| RequiresConfirmation | Whether borrower must confirm (even if not stale) |
+
+## Categories and Windows
+| Category | Fields | Default Staleness | Rationale |
+|----------|--------|-------------------|-----------|
+| Identity | 12 | 365 days | Name, DOB rarely change |
+| Financial | 15 | 90 days | Income/assets change quarterly |
+| Property | 8 | 180 days | Previous property info is stable |
+| Experience | 10 | 180 days | Track record grows slowly |
+| Preferences | 7 | 30 days | Loan preferences change quickly |
+| Contact | 6 | 180 days | Email/phone relatively stable |
+
+## How Fast-Track Uses Policies
+1. Returning borrower detected → profile loaded
+2. Each stored answer checked against its policy
+3. **Valid (within staleness window):** pre-filled, skipped in discovery
+4. **Stale (beyond window):** shown to borrower for re-confirmation
+5. **Not reusable:** always asked fresh
+6. **New question (no stored answer):** always asked
+
+## Related Documentation
+- [Returning Borrower](../borrower-workflows/returning-borrower.md) | [Questions](questions.md) | [Freshness Rules](../admin-configuration/freshness-rules.md)
+

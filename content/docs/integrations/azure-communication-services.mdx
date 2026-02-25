@@ -1,0 +1,52 @@
+---
+title: "Email via Azure Communication Services"
+description: "LoanForge sends all transactional emails through Azure Communication Services (ACS) — signature requests, condition notifications, follow-up reminders, status updates, and upload request links. ACS..."
+---
+
+
+## Overview
+
+LoanForge sends all transactional emails through Azure Communication Services (ACS) — signature requests, condition notifications, follow-up reminders, status updates, and upload request links. ACS provides reliable delivery with tenant-branded sender addresses.
+
+---
+
+## Email Types
+
+| Email Type | Trigger | Content |
+|-----------|---------|---------|
+| Signature request | Document ready for signing | Link to `/sign` page with secure token |
+| Condition notification | New condition added to application | Description of what's needed |
+| Follow-up reminder | Automated escalation | Outstanding items with urgency |
+| Upload request | LO generates secure upload link | Link to `/upload/[token]` page |
+| Status update | Application status change | New status and next steps |
+
+---
+
+## Configuration
+
+| Environment Variable | Purpose |
+|---------------------|---------|
+| `AzureCommunicationServices__ConnectionString` | ACS connection string |
+| `Email__FromAddress` | Verified sender email (e.g., `noreply@edsontechnologies.com`) |
+| `Email__CompanyName` | Company name displayed in email templates |
+
+---
+
+## Sender Domain Verification
+
+ACS requires verified sender domains. To add a new sender domain:
+
+1. Navigate to Azure Portal → Communication Services → Email → Domains
+2. Add custom domain
+3. Add DNS records (SPF, DKIM, DMARC) to domain registrar
+4. Verify domain in ACS portal
+5. Update `Email__FromAddress` in App Service configuration
+
+---
+
+## Related Documentation
+
+- [Azure Services Overview](azure-services.md)
+- [E-Signature](../borrower-workflows/e-signature.md)
+- [Secure Upload Links](../loan-officer-workflows/secure-uploads.md)
+

@@ -1,0 +1,37 @@
+---
+title: "Azure Document Intelligence Configuration"
+description: "Azure Document Intelligence provides OCR, layout extraction, and pre-built models for document processing. LoanForge uses it as the ingestion layer of the AI pipeline — converting any file format i..."
+---
+
+
+## Overview
+
+Azure Document Intelligence provides OCR, layout extraction, and pre-built models for document processing. LoanForge uses it as the ingestion layer of the AI pipeline — converting any file format into structured data and page images for vision analysis.
+
+---
+
+## Configuration
+
+| Environment Variable | Purpose |
+|---------------------|---------|
+| `DocumentIntelligence__Endpoint` | Service endpoint URL |
+| `DocumentIntelligence__ApiKey` | API key for authentication |
+
+---
+
+## Models Used
+
+| Model | Purpose | Cost |
+|-------|---------|------|
+| `prebuilt-read` | General OCR text extraction | Low |
+| `prebuilt-layout` | Layout extraction with tables, figures | Medium |
+| `prebuilt-document` | Key-value pair extraction | Medium |
+| Custom models | Lending-specific document parsing | Varies |
+
+---
+
+## Related Documentation
+
+- [Azure Services Overview](azure-services.md)
+- [Document Intelligence Service (Phase 1)](../ai-intelligence/document-intelligence.md)
+

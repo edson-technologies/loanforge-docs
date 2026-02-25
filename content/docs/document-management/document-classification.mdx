@@ -1,0 +1,38 @@
+---
+title: "AI Document Classification"
+description: "When borrowers upload documents, AI automatically classifies them using GPT-4o vision analysis. Each classification includes a confidence score, and low-confidence results are flagged for manual re..."
+---
+
+## Overview
+When borrowers upload documents, AI automatically classifies them using GPT-4o vision analysis. Each classification includes a confidence score, and low-confidence results are flagged for manual review.
+
+## Classification Taxonomy
+| Category | Document Types |
+|----------|---------------|
+| Financial | Bank statements, tax returns, pay stubs, profit/loss |
+| Property | Appraisal, title report, insurance, survey, photos |
+| Identity | Driver's license, passport, visa |
+| Entity | Articles of organization, operating agreement, EIN letter |
+| Legal | Purchase contract, LOI, attorney opinion |
+| Construction | Plans, permits, bids, lien waivers, inspection reports |
+
+## Classification Pipeline
+1. Document uploaded → page images extracted (Azure Document Intelligence)
+2. GPT-4o vision analyzes first page with classification prompt
+3. Structured JSON response: `\{ type, subtype, confidence, reasoning \}`
+4. If confidence ≥ tenant threshold → auto-classified
+5. If confidence < threshold → flagged for manual review
+
+## Confidence Thresholds
+| Threshold | Behavior |
+|-----------|----------|
+| ≥ 95% | Auto-classify, auto-match to conditions |
+| 80-94% | Auto-classify, manual condition matching |
+| 60-79% | Flagged for LO review |
+| < 60% | Unclassified, requires manual classification |
+
+Thresholds are configurable per tenant.
+
+## Related Documentation
+- [Document Verification](document-verification.md) | [Confidence Thresholds](../ai-intelligence/confidence-thresholds.md) | [Feedback Collection](../ai-intelligence/feedback-collection.md)
+

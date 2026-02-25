@@ -1,0 +1,43 @@
+---
+title: "Document Review"
+description: "The document review interface presents uploaded documents with AI-assisted classification and verification results. LOs review AI decisions, confirm or override classifications, and approve documen..."
+---
+
+
+## Overview
+
+The document review interface presents uploaded documents with AI-assisted classification and verification results. LOs review AI decisions, confirm or override classifications, and approve documents for the loan file.
+
+---
+
+## Review Interface
+
+### Document Queue
+- Documents sorted by review priority (low-confidence AI classifications first)
+- Filter by document type, application, upload date
+- Batch review mode for high-volume processing
+
+### Per-Document Review
+- Document preview (PDF viewer / image viewer)
+- AI classification result with confidence score
+- AI verification results:
+  - Date range check (e.g., bank statement covers required period)
+  - Name consistency (document names match application)
+  - Amount verification (income figures consistent)
+  - Expiration check (document not expired)
+- Actions: Approve, Reject, Reclassify, Request Replacement
+
+### Classification Override
+When AI gets it wrong, LOs can:
+1. Select the correct document type from the taxonomy
+2. The correction is logged in the AIFeedback table
+3. Feedback improves future AI accuracy (prompt improvement pipeline)
+
+---
+
+## Related Documentation
+
+- [AI Classification & Verification](../ai-intelligence/classification-verification.md) — AI pipeline details
+- [AI Feedback Collection](../ai-intelligence/feedback-collection.md) — correction loop
+- [Document Upload](../borrower-workflows/document-upload.md) — borrower upload process
+

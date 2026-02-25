@@ -1,0 +1,45 @@
+---
+title: "Platform User Management"
+description: "Platform users are Edson Technologies staff who manage the LoanForge platform. They exist in the `PlatformUsers` table, separate from any tenant's `TenantUsers`. Platform user management covers cre..."
+---
+
+
+## Overview
+
+Platform users are Edson Technologies staff who manage the LoanForge platform. They exist in the `PlatformUsers` table, separate from any tenant's `TenantUsers`. Platform user management covers creating, modifying, and deactivating platform-level accounts.
+
+---
+
+## PlatformUsers Table
+
+| Column | Type | Purpose |
+|--------|------|---------|
+| `Id` | int | Primary key |
+| `UserId` | string | Entra Object ID |
+| `Email` | string | User email |
+| `DisplayName` | string | Display name |
+| `Role` | string | SuperAdmin, Support, or Finance |
+| `IsActive` | bool | Active flag |
+| `CreatedAt` | datetime | When user was added |
+
+---
+
+## Security Implications
+
+Platform users bypass tenant middleware entirely. This means:
+
+- Platform users have NO tenant context (TenantId is null/empty)
+- Platform controllers MUST NOT use BaseController or ITenantAccessor
+- Access to tenant data requires explicit tenantId parameters
+- PlatformAuthorize verifies PlatformUsers membership on every request
+
+A platform user who is also a tenant user (dual role) has separate access paths — their platform role doesn't affect their tenant role and vice versa.
+
+---
+
+## Related Documentation
+
+- [Platform Operations Overview](overview.md)
+- [Platform Endpoint Security](../security-compliance/platform-rbac.md)
+- [RBAC](../security-compliance/authorization-rbac.md)
+

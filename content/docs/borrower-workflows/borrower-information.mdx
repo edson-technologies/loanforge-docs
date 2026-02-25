@@ -1,0 +1,58 @@
+---
+title: "Borrower Information Collection (Phase 2)"
+description: "Phase 2 of the application process collects personally identifiable information (PII) in an authenticated context. This strict separation from Phase 1 (unauthenticated discovery) is a core security..."
+---
+
+
+## Overview
+
+Phase 2 of the application process collects personally identifiable information (PII) in an authenticated context. This strict separation from Phase 1 (unauthenticated discovery) is a core security design — PII is never collected without the borrower having a verified account.
+
+All PII is encrypted at rest (SSN uses AES-256 with keys in Azure Key Vault) and transmitted over TLS. Data is stored with strict tenant isolation via TenantId scoping.
+
+---
+
+## Collected Information
+
+### Personal Details
+- Full legal name (first, middle, last)
+- Date of birth
+- Social Security Number (encrypted)
+- Citizenship status
+- Marital status
+
+### Entity Information (if borrowing as entity)
+- Entity name and type (LLC, Corp, Trust)
+- EIN/Tax ID
+- State of formation
+- Entity address
+- Authorized signers
+
+### Contact Information
+- Email address
+- Phone number
+- Mailing address
+
+### Co-Borrower (if applicable)
+- Same fields as primary borrower
+- Relationship to primary borrower
+
+---
+
+## Security Model
+
+| Data Element | Encryption | Storage |
+|-------------|-----------|---------|
+| SSN | AES-256 (Key Vault) | Encrypted column in database |
+| Name, DOB | TLS in transit, at-rest via Azure SQL TDE | Standard columns with TenantId filtering |
+| Entity details | TLS in transit, at-rest via Azure SQL TDE | Standard columns |
+
+---
+
+## Related Documentation
+
+- [Discovery Flow](discovery-flow.md) — Phase 1 preceding this step
+- [Property Details](property-details.md) — next step after borrower info
+- [Encryption](../security-compliance/encryption.md) — encryption architecture
+- [Data Isolation](../security-compliance/data-isolation.md) — tenant scoping
+

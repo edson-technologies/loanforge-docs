@@ -1,0 +1,40 @@
+---
+title: "Follow-Up Automation Rules"
+description: "Follow-up automation defines when and how LoanForge sends automated reminders to borrowers for outstanding conditions and documents. Configurable escalation timelines reduce manual LO follow-up eff..."
+---
+
+## Overview
+Follow-up automation defines when and how LoanForge sends automated reminders to borrowers for outstanding conditions and documents. Configurable escalation timelines reduce manual LO follow-up effort.
+
+## Default Timeline
+| Day | Action | Recipient |
+|-----|--------|-----------|
+| 0 | Initial condition request | Borrower |
+| 3 | First reminder | Borrower |
+| 5 | Second reminder | Borrower |
+| 7 | Escalation alert | LO |
+| 10 | Final warning | Borrower |
+| 14 | Mark as stale | System |
+
+## Configurable Settings
+| Setting | Description | Default |
+|---------|-------------|---------|
+| First Reminder (days) | Days after initial request | 3 |
+| Second Reminder (days) | Days after initial request | 5 |
+| LO Escalation (days) | When to alert the LO | 7 |
+| Final Warning (days) | Last borrower reminder | 10 |
+| Auto-Stale (days) | Mark condition as stale | 14 |
+| Email Template | Template for each reminder tier | Default templates |
+| Enabled | Global on/off for automation | Enabled |
+
+## Email Templates
+Each reminder tier can have a customized email template with merge fields:
+- `\{BorrowerName\}` — borrower's name
+- `\{ConditionDescription\}` — what's needed
+- `\{DaysOutstanding\}` — days since request
+- `\{UploadLink\}` — secure upload URL
+- `\{LOName\}` — assigned LO name and contact
+
+## Related Documentation
+- [Condition Workflows](../loan-officer-workflows/condition-workflows.md) | [Email (ACS)](../integrations/azure-communication-services.md)
+

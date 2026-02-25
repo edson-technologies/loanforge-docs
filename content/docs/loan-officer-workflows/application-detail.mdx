@@ -1,0 +1,79 @@
+---
+title: "Application Detail View"
+description: "The application detail page is the central hub for a single loan. LOs spend the majority of their time here — reviewing borrower data, managing conditions, tracking documents, and progressing the l..."
+---
+
+
+## Overview
+
+The application detail page is the central hub for a single loan. LOs spend the majority of their time here — reviewing borrower data, managing conditions, tracking documents, and progressing the loan through the pipeline.
+
+---
+
+## Detail Sections
+
+### Loan Summary Header
+- Borrower name, loan amount, LTV, program type
+- Current status with transition controls
+- Assigned LO and processor
+- Key dates (submitted, last activity, target close)
+
+### Borrower Information Tab
+- Personal details (name, contact, entity)
+- Discovery responses summary
+- Experience/track record overview
+
+### Loan Details Tab
+- Program-specific parameters (DSCR ratio, ARV, construction budget)
+- Property details with address and type
+- Rate and fee information
+
+### Conditions Tab
+- All conditions with status (Outstanding, Submitted, In Review, Fulfilled, Waived)
+- Document links for fulfilled conditions
+- AI match confidence scores
+- Add/edit/waive conditions
+
+### Documents Tab
+- All uploaded documents with classification
+- AI verification results
+- Upload date, file size, classification confidence
+- Preview and download capabilities
+
+### Construction Tab (if applicable)
+- Links to construction sub-module: budget, draws, inspections, milestones, permits, change orders
+- Construction overview with progress summary
+
+### Activity/History Tab
+- Chronological log of all actions on this application
+- Status transitions, document uploads, condition changes, notes
+- User attribution and timestamps
+
+### Notes Tab
+- Internal notes (LO/processor only — not visible to borrower)
+- Communication log
+
+---
+
+## Status Transitions
+
+LOs can transition application status through a controlled workflow:
+
+```
+New → In Review → Processing → Underwriting → Approved → Funded
+                                             → Conditional → Approved → Funded
+                                             → Denied
+                                             → Withdrawn
+```
+
+Each transition is logged in the audit trail with the user, timestamp, and optional notes.
+
+---
+
+## Related Documentation
+
+- [Applications List](applications-list.md) — navigating to detail
+- [Condition Management](pipeline-conditions.md) — condition workflows
+- [Construction Module](../construction-management/overview.md) — construction sub-pages
+- [Document Review](document-review.md) — document verification
+

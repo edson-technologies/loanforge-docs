@@ -1,0 +1,33 @@
+---
+title: "Azure Maps (Address Autocomplete & Geocoding)"
+description: "Azure Maps provides address autocomplete in the Apply app's property details form and geocoding for property address validation. Borrowers type an address and receive real-time suggestions, selecti..."
+---
+
+
+## Overview
+
+Azure Maps provides address autocomplete in the Apply app's property details form and geocoding for property address validation. Borrowers type an address and receive real-time suggestions, selecting the correct result to populate all address fields.
+
+---
+
+## Integration Points
+
+| Feature | Where Used | How |
+|---------|-----------|-----|
+| Address autocomplete | Apply app → Property Details page | Azure Maps Search API, client-side calls |
+| Geocoding | API → Property validation | Server-side coordinate lookup |
+| Reverse geocoding | API → Address verification | Coordinate → formatted address |
+
+---
+
+## Configuration
+
+The Azure Maps API key is configured in the Apply app's environment. The API uses subscription-key authentication.
+
+---
+
+## Related Documentation
+
+- [Azure Services Overview](azure-services.md)
+- [Property Details](../borrower-workflows/property-details.md)
+

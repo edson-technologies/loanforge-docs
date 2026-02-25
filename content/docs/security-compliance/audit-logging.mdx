@@ -1,0 +1,44 @@
+---
+title: "Audit Logging & Compliance Trail"
+description: "LoanForge maintains comprehensive audit trails via the TenantAuditLog table. Every significant user action, status change, and data access is logged with user attribution and timestamps."
+---
+
+## Overview
+LoanForge maintains comprehensive audit trails via the TenantAuditLog table. Every significant user action, status change, and data access is logged with user attribution and timestamps.
+
+## Logged Events
+| Category | Events |
+|----------|--------|
+| Application | Created, updated, status changed, submitted, funded |
+| Conditions | Created, fulfilled, waived, follow-up sent |
+| Documents | Uploaded, classified, verified, approved, rejected |
+| Users | Created, role changed, deactivated, login |
+| Configuration | Program changed, threshold updated, fee modified |
+| Security | Unauthorized access attempt, cross-tenant rejection |
+| Fast-Track | Fast-track used, fields skipped, edits during confirmation |
+
+## Audit Record Structure
+| Field | Description |
+|-------|-------------|
+| Id | Unique audit entry ID |
+| TenantId | Tenant scope |
+| UserId | User who performed the action |
+| Action | Action type (Created, Updated, Deleted, etc.) |
+| EntityType | What was affected (Application, Condition, Document) |
+| EntityId | ID of affected entity |
+| OldValue | Previous value (for updates) |
+| NewValue | New value (for updates) |
+| Timestamp | When the action occurred |
+| IpAddress | Client IP address |
+| Details | Additional context (JSON) |
+
+## Fast-Track Audit
+When borrowers use the returning borrower fast-track, additional audit data is captured:
+- How many fields were skipped
+- Which fields were edited during confirmation
+- Whether any stale fields were re-confirmed
+- This data supports compliance and fraud detection
+
+## Related Documentation
+- [Security Model](security-model.md) | [Data Isolation](data-isolation.md)
+

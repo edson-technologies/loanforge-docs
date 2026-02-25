@@ -1,0 +1,42 @@
+---
+title: "Document Health Monitoring"
+description: "Document health tracks freshness, expiration dates, and quality indicators across all documents in a loan file. It alerts LOs when documents are approaching expiration or when required documents ar..."
+---
+
+
+## Overview
+
+Document health tracks freshness, expiration dates, and quality indicators across all documents in a loan file. It alerts LOs when documents are approaching expiration or when required documents are missing or stale.
+
+---
+
+## Health Indicators
+
+| Status | Meaning | Action |
+|--------|---------|--------|
+| 🟢 Fresh | Document within validity window | None needed |
+| 🟡 Aging | Document approaching staleness threshold | Monitor; request update if needed |
+| 🔴 Stale | Document past validity window | Request fresh document from borrower |
+| ⚪ Missing | Required document not uploaded | Send document request |
+
+### Freshness Windows
+
+Document freshness is determined by the `FieldKeyPolicies` staleness rules and the admin-configured freshness rules:
+
+| Document Type | Typical Validity |
+|--------------|-----------------|
+| Bank Statements | 60-90 days |
+| Tax Returns | 1 year (until new filing season) |
+| Insurance | Until policy expiration date |
+| Appraisal | 120-180 days |
+| Title Report | 30-60 days |
+| Credit Report | 90-120 days |
+
+---
+
+## Related Documentation
+
+- [Completeness](completeness.md) — overall application completeness
+- [Freshness Rules](../admin-configuration/freshness-rules.md) — admin configuration
+- [Document Verification](../ai-intelligence/classification-verification.md) — AI verification
+

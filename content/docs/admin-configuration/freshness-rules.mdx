@@ -1,0 +1,36 @@
+---
+title: "Document Freshness Rules"
+description: "Freshness rules define how long each document type remains valid. When a document exceeds its freshness window, it's flagged as stale and the borrower is prompted to provide an updated version."
+---
+
+## Overview
+Freshness rules define how long each document type remains valid. When a document exceeds its freshness window, it's flagged as stale and the borrower is prompted to provide an updated version.
+
+## Default Freshness Windows
+| Document Type | Validity Period | Rationale |
+|--------------|----------------|-----------|
+| Bank Statements | 60 days | Financial data changes monthly |
+| Tax Returns | 365 days | Annual filing cycle |
+| Pay Stubs | 30 days | Monthly income verification |
+| Insurance Certificate | Until policy expiry | Policy-specific |
+| Appraisal | 120 days | Market values fluctuate |
+| Title Report | 60 days | Liens/encumbrances can change |
+| Credit Report | 90 days | Credit changes frequently |
+| Entity Documents | 365 days | Annual renewal cycle |
+| Photo ID | Until expiry | Government-issued expiration |
+
+## Tenant Overrides
+Tenants can override default windows per document type. For example:
+- Conservative lender: bank statements valid 30 days (not 60)
+- Speed-focused lender: appraisals valid 180 days (not 120)
+
+## Integration with Document Health
+Freshness rules feed into the Document Health monitor, which automatically:
+1. Checks all documents against freshness windows daily
+2. Flags stale documents with yellow/red indicators
+3. Triggers automated follow-up if conditions are linked
+4. Updates the completeness tracker
+
+## Related Documentation
+- [Document Health](../loan-officer-workflows/document-health.md) | [Field Key Policies](../skiplogic-engine/field-key-policies.md)
+

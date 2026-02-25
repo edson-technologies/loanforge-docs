@@ -1,0 +1,124 @@
+---
+title: "Environment & Deployment Configuration"
+description: "LoanForge runs on Azure with a .NET 8 API backend, Next.js 16 frontends (Portal and Apply), Azure SQL Database, and integrated Azure services. This guide covers the environment variable configurati..."
+---
+
+
+## Overview
+
+LoanForge runs on Azure with a .NET 8 API backend, Next.js 16 frontends (Portal and Apply), Azure SQL Database, and integrated Azure services. This guide covers the environment variable configuration, Azure resource setup, and deployment pipeline.
+
+---
+
+## Azure Resource Architecture
+
+| Resource | Service | Purpose |
+|----------|---------|---------|
+| `LoanForge-api` | App Service (Linux, P0v3) | .NET 8 API backend |
+| Portal | Static Web App | Admin/LO frontend (Next.js) |
+| Apply | Static Web App | Borrower frontend (Next.js) |
+| Azure SQL | SQL Database | Multi-tenant data storage |
+| Blob Storage | Storage Account | Documents, signatures, generated PDFs |
+| Key Vault | Key Vault | Encryption keys, secrets |
+| ACS | Communication Services | Email delivery |
+| Document Intelligence | Cognitive Services | OCR and document processing |
+| Azure Maps | Maps | Address autocomplete, geocoding |
+| Azure Functions | Functions | Automated workflows |
+
+---
+
+## Required Environment Variables
+
+### Authentication
+
+| Key | Description |
+|-----|-------------|
+| `AzureAd__TenantId` | Azure AD Tenant ID |
+| `AzureAd__ClientId` | API App Registration Client ID |
+| `AzureAd__Audience` | API identifier (defaults to `api://\{ClientId\}`) |
+
+### Database
+
+| Key | Description |
+|-----|-------------|
+| `ConnectionStrings__DefaultConnection` | Azure SQL connection string |
+
+### Storage
+
+| Key | Description |
+|-----|-------------|
+| `Storage__ConnectionString` | Blob storage connection string |
+| `Storage__ContainerName` | User upload container (`loan-documents`) |
+| `AzureStorage__DocumentsContainer` | Generated docs container (`generated-documents`) |
+| `AzureStorage__SignaturesContainer` | Signature images container (`signatures`) |
+
+### Email
+
+| Key | Description |
+|-----|-------------|
+| `AzureCommunicationServices__ConnectionString` | ACS connection string |
+| `Email__FromAddress` | Verified sender (e.g., `noreply@edsontechnologies.com`) |
+| `Email__CompanyName` | Company name in email templates |
+
+### Application URLs
+
+| Key | Description |
+|-----|-------------|
+| `App__FrontendUrl` | Portal URL (for internal links) |
+| `App__BorrowerPortalUrl` | Apply URL (for borrower-facing links) |
+
+### Encryption
+
+| Key | Description |
+|-----|-------------|
+| `Encryption__SSNKey` | Base64-encoded 32-byte AES key (or stored in Key Vault as `Encryption--SSNKey`) |
+| `Encryption__SignatureTokenKey` | Optional — defaults to SSNKey if not set |
+
+### Document Intelligence (Optional)
+
+| Key | Description |
+|-----|-------------|
+| `DocumentIntelligence__Endpoint` | Doc Intelligence endpoint |
+| `DocumentIntelligence__ApiKey` | API key |
+
+---
+
+## Deployment Pipeline
+
+LoanForge uses GitHub Actions with a self-hosted runner (`loanforge-lan`) for CI/CD:
+
+1. **Push to GitHub** → triggers workflow
+2. **Build** → `dotnet build` / `npm run build` on self-hosted runner
+3. **Cortex Integration** → automatic re-indexing, Qwen3 security analysis of changes
+4. **Deploy** → Azure App Service (API), Azure Static Web Apps (Portal, Apply)
+
+### Deployment Order (Critical)
+
+When changes involve both database and code:
+1. Run SQL migration **first** (database must have new columns before code references them)
+2. Deploy API code **second**
+3. Deploy frontend **third** (if API contracts changed)
+
+---
+
+## Verification
+
+After deployment, verify:
+
+```bash
+# Health check
+curl https://api.edsontechnologies.com/health
+curl https://api.edsontechnologies.com/api/health
+
+# Tenant resolution
+curl -H "Origin: https://portal.yourcompany.com" https://api.edsontechnologies.com/api/tenants/current
+```
+
+---
+
+## Related Documentation
+
+- [Environment Variables Reference](../../ENVIRONMENT-VARIABLES.md) — complete variable list
+- [Azure Services Overview](../integrations/azure-services.md) — service architecture
+- [Tenant Setup](tenant-setup.md) — domain and tenant configuration
+

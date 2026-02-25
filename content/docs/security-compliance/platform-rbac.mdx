@@ -1,0 +1,38 @@
+---
+title: "Platform Endpoint Security"
+description: "Platform routes (`/api/platform/*`) bypass TenantResolutionMiddleware by design because platform users exist above the tenant layer. This means tenant isolation is NOT enforced by middleware for th..."
+---
+
+## Overview
+Platform routes (`/api/platform/*`) bypass TenantResolutionMiddleware by design because platform users exist above the tenant layer. This means tenant isolation is NOT enforced by middleware for these routes — security relies entirely on `[Authorize]` + `[PlatformAuthorize]`.
+
+## How It Works
+1. Request arrives at `/api/platform/tenants`
+2. TenantResolutionMiddleware checks `_bypassPaths` → `/api/platform/` is listed → middleware skips
+3. `[Authorize]` validates the JWT token (user is authenticated)
+4. `[PlatformAuthorize]` checks PlatformUsers table for the user's OID
+5. Role verified against required role for the endpoint
+
+## Mandatory Checklist for Platform Endpoints
+Every `/api/platform/` endpoint MUST:
+- [ ] Have `[PlatformAuthorize]` attribute with appropriate role
+- [ ] NOT expose tenant-scoped data without explicit TenantId filtering
+- [ ] NOT inject `ITenantAccessor` or inherit `BaseController` (no tenant context exists)
+- [ ] Take `tenantId` as explicit parameter if it needs tenant data, with platform role verification
+
+## Verification Commands
+```bash
+# List all platform endpoints
+grep -rn "Route.*platform|HttpGet|HttpPost" api/Controllers/Platform*.cs
+
+# Verify PlatformAuthorize on all endpoints
+# Every endpoint should have [PlatformAuthorize(...)]
+
+# Verify no tenant dependency
+grep -rn "ITenantAccessor|BaseController" api/Controllers/Platform*.cs
+# Must return ZERO matches
+```
+
+## Related Documentation
+- [Security Model](security-model.md) | [RBAC](authorization-rbac.md) | [Platform Operations](../platform-operations/overview.md)
+

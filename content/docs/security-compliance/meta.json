@@ -1,0 +1,13 @@
+{
+  "title": "Security & Compliance",
+  "pages": [
+    "index",
+    "security-model",
+    "authentication",
+    "authorization-rbac",
+    "data-isolation",
+    "encryption",
+    "audit-logging",
+    "platform-rbac"
+  ]
+}

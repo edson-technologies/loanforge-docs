@@ -1,0 +1,54 @@
+---
+title: "Property & Loan Details"
+description: "Property details capture includes property type selection, address entry with Azure Maps autocomplete, and program-specific inputs. The property address is geocoded for downstream compliance and ge..."
+---
+
+
+## Overview
+
+Property details capture includes property type selection, address entry with Azure Maps autocomplete, and program-specific inputs. The property address is geocoded for downstream compliance and geographic eligibility checks.
+
+---
+
+## Property Type Selection (`/property-type`)
+
+Borrowers select from available property types based on their qualifying programs:
+- Single Family Residence (1-4 units)
+- Multifamily (5+ units)
+- Mixed Use
+- Commercial
+- Condo/Townhome
+- Vacant Land (construction programs only)
+
+### Program-Specific Questions
+
+Based on the selected program, additional property details are collected:
+
+| Program | Additional Fields |
+|---------|-------------------|
+| **DSCR** | Monthly rental income, lease terms, vacancy rate, HOA fees |
+| **Fix & Flip** | As-is value, after-repair value (ARV), renovation scope |
+| **Bridge** | Current occupancy, exit strategy, holding period |
+| **Ground-Up** | Lot value, construction timeline, total project cost |
+| **Construction-to-Perm** | Construction phase details + permanent loan terms |
+
+---
+
+## Address Autocomplete
+
+Property address entry uses Azure Maps for real-time autocomplete:
+1. Borrower starts typing the address
+2. Azure Maps API returns matching suggestions
+3. Borrower selects from suggestions (or enters manually)
+4. Address is geocoded (latitude/longitude stored)
+5. Components are parsed: street, city, state, zip, county
+
+---
+
+## Related Documentation
+
+- [Borrower Information](borrower-information.md) — previous step
+- [Rehab Budget](rehab-budget.md) — next step for renovation programs
+- [Track Record](track-record.md) — next step for experience-based programs
+- [Azure Maps Integration](../integrations/azure-maps.md) — geocoding configuration
+

@@ -1,0 +1,11 @@
+{
+  "title": "Getting Started",
+  "pages": [
+    "index",
+    "tenant-setup",
+    "user-provisioning",
+    "first-loan-walkthrough",
+    "environment-setup",
+    "branding-customization"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Admin Configuration",
+  "pages": [
+    "index",
+    "admin-dashboard",
+    "tenant-settings",
+    "user-management",
+    "fee-configuration",
+    "reports",
+    "settings",
+    "embed-configs",
+    "follow-up-rules",
+    "freshness-rules"
+  ]
+}

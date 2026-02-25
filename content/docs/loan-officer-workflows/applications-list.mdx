@@ -1,0 +1,62 @@
+---
+title: "Application Management"
+description: "The applications list provides a comprehensive view of all loan applications within the tenant. It supports filtering, sorting, search, and pagination with Hot/Warm/Cold data lifecycle management f..."
+---
+
+
+## Overview
+
+The applications list provides a comprehensive view of all loan applications within the tenant. It supports filtering, sorting, search, and pagination with Hot/Warm/Cold data lifecycle management for performance.
+
+---
+
+## List Features
+
+### Columns
+| Column | Description |
+|--------|-------------|
+| Borrower Name | Primary borrower (linked to detail) |
+| Program | Loan program type (DSCR, Fix & Flip, etc.) |
+| Loan Amount | Requested loan amount |
+| Property Address | Subject property location |
+| Status | Current pipeline status |
+| LO Assigned | Assigned loan officer |
+| Submitted Date | Application submission date |
+| Last Activity | Most recent action/update |
+
+### Filtering
+- By status (multi-select)
+- By program type
+- By assigned LO
+- By date range
+- By loan amount range
+
+### Sorting
+- Click any column header to sort ascending/descending
+- Default: most recent first
+
+### Search
+- Full-text search across borrower name, property address, and application ID
+
+### Pagination
+- Configurable page size (10, 25, 50, 100)
+- Hot/Warm/Cold data lifecycle: active applications load fast; archived applications available on demand
+
+---
+
+## Bulk Actions
+
+| Action | Description | Roles |
+|--------|-------------|-------|
+| Export to CSV | Download filtered list | Admin, LO |
+| Assign LO | Bulk-assign loan officer | Admin |
+| Update Status | Bulk status transition | Admin |
+
+---
+
+## Related Documentation
+
+- [Application Detail](application-detail.md) — individual application view
+- [Pipeline Management](pipeline-management.md) — board view alternative
+- [Dashboard](dashboard.md) — summary view
+

@@ -1,0 +1,87 @@
+---
+title: "API Documentation Index"
+description: "LoanForge exposes a comprehensive REST API organized by functional area. API documentation is generated per-controller, with each controller covering a specific domain. This index provides navigati..."
+---
+
+
+## Overview
+
+LoanForge exposes a comprehensive REST API organized by functional area. API documentation is generated per-controller, with each controller covering a specific domain. This index provides navigation to all available API documentation.
+
+---
+
+## API Base URL
+
+| Environment | URL |
+|-------------|-----|
+| Production | `https://api.edsontechnologies.com` |
+| Tenant-specific | `https://api.\{tenant-domain\}` |
+
+---
+
+## Authentication
+
+All API endpoints (except health checks and Phase 1 discovery) require a valid JWT bearer token from Azure Entra ID. Include the token in the `Authorization` header:
+
+```
+Authorization: Bearer {access_token}
+```
+
+---
+
+## Controller Categories
+
+### Platform Administration
+- PlatformController — Cross-tenant platform management
+- PlatformSuggestionsController — Platform-level suggestion management
+
+### Application Management  
+- ApplicationsController — Core loan application CRUD
+- ApplicationContactsController — Borrower contact management
+- BorrowerProfileController — Returning borrower profile management
+
+### skipLogic™ Discovery Engine
+- DiscoveryController — Discovery session management and question flow
+- ProgramsController — Loan program configuration
+- QuestionsController — Discovery question management
+- RoutingController — Conditional routing rules
+- RatesController — Rate and fee configuration
+- ThresholdsController — Eligibility threshold management
+- NeedsController — Document needs list configuration
+
+### Pipeline & Workflow
+- StatusPipelineController — Application status management
+- ConditionsController — Condition CRUD and tracking
+- ConditionFollowUpController — Automated follow-up management
+
+### Document Management
+- DocumentsController — Document upload and management
+- DocumentTemplatesController — Template CRUD
+- DocumentGenerationController — PDF generation
+- SignatureController — E-signature management
+
+### AI Intelligence
+- AIClassificationController — Document classification
+- AIVerificationController — Document verification
+- AIUnderwritingController — Underwriting analysis
+- AICostController — AI usage tracking
+
+### Construction
+- ConstructionController — Budget, draws, inspections, milestones, permits
+
+### Marketplace
+- MarketplaceController — Rule pack browse, install, publish
+
+---
+
+## Full API Documentation
+
+Per-controller API documentation is generated separately (82 controllers, 477 endpoints). Contact the platform team for access to the complete API reference.
+
+---
+
+## Related Documentation
+
+- [Authentication Architecture](../security-compliance/authentication.md)
+- [Azure Services Overview](../integrations/azure-services.md)
+

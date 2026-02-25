@@ -1,0 +1,64 @@
+---
+title: "Intake Questionnaire Builder"
+description: "The Intake Questionnaire is a multi-section data collection tool for gathering structured borrower information before or during the formal application process. It features 9 configurable sections, ..."
+---
+
+
+## Overview
+
+The Intake Questionnaire is a multi-section data collection tool for gathering structured borrower information before or during the formal application process. It features 9 configurable sections, session management for multi-visit completion, and a dashboard for tracking questionnaire status across borrowers.
+
+---
+
+## Sections
+
+The questionnaire is organized into 9 sections covering all major data areas needed for loan underwriting:
+
+| Section | Content |
+|---------|---------|
+| 1 | Borrower personal information |
+| 2 | Entity and co-borrower details |
+| 3 | Property information |
+| 4 | Loan request details |
+| 5 | Income and employment |
+| 6 | Assets and liabilities |
+| 7 | Real estate portfolio |
+| 8 | Construction/renovation details |
+| 9 | Disclosures and declarations |
+
+---
+
+## skipLogic™ Integration
+
+Questions answered in the Intake Questionnaire can be reused during the formal application discovery flow. When a borrower who completed an intake questionnaire starts a formal application, the skipLogic™ engine recognizes the pre-existing answers and fast-tracks those questions — avoiding duplicate data entry.
+
+---
+
+## Dashboard
+
+The questionnaire dashboard (`/tools/intake-questionnaire/dashboard`) provides:
+
+- List of all active questionnaire sessions
+- Completion percentage per session
+- Last activity date
+- Quick link to resume or review each session
+
+---
+
+## Session Management
+
+Sessions support multi-visit completion:
+
+- Borrower can save progress and return later
+- Session data persists in the database with timestamps
+- LOs can view and edit session data
+- Sessions can be linked to formal applications upon submission
+
+---
+
+## Related Documentation
+
+- [Tools Overview](tools-overview.md)
+- [skipLogic™ Field Key Policies](../skiplogic-engine/field-key-policies.md)
+- [Returning Borrower Fast-Track](../borrower-workflows/returning-borrower.md)
+

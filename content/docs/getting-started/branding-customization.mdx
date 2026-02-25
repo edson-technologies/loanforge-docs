@@ -1,0 +1,72 @@
+---
+title: "White-Label Branding & Customization"
+description: "LoanForge is a white-label platform — every tenant operates under their own brand. Borrowers interact with `apply.yourcompany.com` and see your logo, colors, and company name. They never see \"LoanF..."
+---
+
+
+## Overview
+
+LoanForge is a white-label platform — every tenant operates under their own brand. Borrowers interact with `apply.yourcompany.com` and see your logo, colors, and company name. They never see "LoanForge" or "Edson Technologies" except in the "Powered by skipLogic™" footer.
+
+Branding operates at two levels:
+- **Tenant-level** — the lending company's brand (logo, colors, name)
+- **Account Executive-level** — individual AE sub-branding within a tenant (planned)
+
+---
+
+## Tenant Branding
+
+### Configurable Elements
+
+| Element | Where It Appears | Configuration |
+|---------|-----------------|---------------|
+| **Company Logo** | Portal sidebar, Apply header, generated documents, emails | Upload via `/admin/tenant` |
+| **Primary Color** | Apply app accent color, buttons, links | Hex color picker in tenant settings |
+| **Company Name** | Email templates, document headers, portal title | Text field in tenant settings |
+| **Support Email** | Borrower-facing contact information | Text field in tenant settings |
+| **Support Phone** | Borrower-facing contact information | Text field in tenant settings |
+
+### How Branding Resolves
+
+1. Frontend (Portal/Apply) makes request to `/api/tenants/current/branding`
+2. TenantResolutionMiddleware resolves the tenant from the request domain
+3. API returns branding payload: `\{ logo, primaryColor, companyName, ... \}`
+4. Frontend applies branding via CSS variables and component props
+5. No environment variables needed — branding is fully API-driven
+
+### Generated Documents
+
+Document templates (QuestPDF) pull branding from the tenant record:
+- Company logo in document headers
+- Company name in letterhead and footers
+- Contact information in closing sections
+
+### Email Communications
+
+Emails sent via Azure Communication Services include:
+- Tenant company name in the sender display name
+- Tenant logo in email header
+- Tenant-branded colors in email template
+- "Powered by skipLogic™" in footer
+
+---
+
+## Account Executive Sub-Branding (Planned)
+
+The AE sub-branding architecture enables individual loan officers to have personalized Apply portals:
+
+- **AE Domain:** `apply.agentname.com` → resolves to parent tenant with AE overlay
+- **AE Branding:** Custom logo, name, photo, contact info — layered on top of tenant branding
+- **Data Flow:** All applications from AE portal feed back to the parent tenant's pipeline
+- **Attribution:** AE is tracked on the application for commission/reporting
+
+This creates a white-label-within-white-label architecture: Platform (Edson Technologies) → Tenant (Lending Company) → AE (Individual Agent).
+
+---
+
+## Related Documentation
+
+- [Tenant Setup](tenant-setup.md) — initial configuration
+- [AE Sub-Branding](../integrations/ae-sub-branding.md) — detailed AE architecture
+- [Document Templates](../document-management/document-templates.md) — branded document generation
+

@@ -1,0 +1,79 @@
+---
+title: "Tenant Onboarding"
+description: "Tenant onboarding is the process of creating a new lending company on LoanForge — from database record creation through domain configuration, branding setup, and initial admin user provisioning. A ..."
+---
+
+
+## Overview
+
+Tenant onboarding is the process of creating a new lending company on LoanForge — from database record creation through domain configuration, branding setup, and initial admin user provisioning. A properly onboarded tenant can begin processing loans immediately.
+
+---
+
+## Onboarding Workflow
+
+### Step 1: Create Tenant Record
+
+Create a new record in the `Tenants` table with:
+
+| Field | Example | Purpose |
+|-------|---------|---------|
+| `TenantId` | `(GUID)` | Unique tenant identifier |
+| `Name` | "Forward Motion Lending" | Display name |
+| `Slug` | "fml" | Short identifier for URLs |
+| `PortalDomain` | "portal.forwardmotionlending.com" | Portal app domain |
+| `ApplyDomain` | "apply.forwardmotionlending.com" | Borrower-facing domain |
+| `ApiDomain` | "api.forwardmotionlending.com" | API domain (or shared) |
+| `IsActive` | true | Tenant active flag |
+| `Plan` | "Professional" | Subscription tier |
+
+### Step 2: Configure DNS
+
+Set up CNAME records pointing tenant domains to the Azure Static Web App / App Service endpoints:
+
+```
+portal.forwardmotionlending.com → CNAME → loanforge-portal.azurestaticapps.net
+apply.forwardmotionlending.com  → CNAME → loanforge-apply.azurestaticapps.net
+```
+
+### Step 3: Configure Branding
+
+Set tenant branding assets:
+
+- Company logo (uploaded to Azure Blob Storage)
+- Primary and secondary brand colors
+- Company name for email templates
+- Favicon
+
+### Step 4: Provision Admin User
+
+Create the tenant's first admin user:
+
+1. Create user in Azure Entra ID (or invite existing Entra user)
+2. Add record to `TenantUsers` table with `Role = "Admin"` and the Entra Object ID
+3. Set Entra custom attribute for tenant role (if using claim-based auth)
+
+### Step 5: Configure Loan Programs
+
+Activate loan programs for the tenant:
+
+- DSCR, Fix & Flip, Bridge, Ground-Up Construction, etc.
+- Configure program-specific rates and thresholds
+- Or install a rule pack from the skipLogic™ Marketplace
+
+### Step 6: Verify Access
+
+1. Navigate to tenant portal domain
+2. Sign in as admin user
+3. Verify dashboard loads with tenant branding
+4. Navigate to Apply domain and run a test discovery flow
+
+---
+
+## Related Documentation
+
+- [Platform Operations Overview](overview.md)
+- [Tenant Settings](../admin-configuration/tenant-settings.md)
+- [User Provisioning](../getting-started/user-provisioning.md)
+- [Branding Customization](../getting-started/branding-customization.md)
+

@@ -1,0 +1,62 @@
+---
+title: "Discovery Results & Program Selection"
+description: "After completing the skipLogic™ discovery questions, borrowers see their qualifying programs with preliminary rate estimates, eligibility details, and pre-qualification indicators. The results page..."
+---
+
+
+## Overview
+
+After completing the skipLogic™ discovery questions, borrowers see their qualifying programs with preliminary rate estimates, eligibility details, and pre-qualification indicators. The results page is the conversion point where borrowers decide to proceed with a full application.
+
+---
+
+## Results Display
+
+### Program Cards
+
+Each qualifying program is displayed as a card showing:
+- **Program Name** (e.g., "DSCR Rental Loan", "Fix & Flip Bridge")
+- **Rate Range** — preliminary rate estimate based on borrower profile
+- **Max LTV** — maximum loan-to-value ratio available
+- **Estimated Payment** — monthly payment projection
+- **Key Requirements** — minimum credit score, experience, DSCR ratio
+- **"Apply Now" Button** — transitions to Phase 2 (authenticated application)
+
+### Non-Qualifying Programs
+
+Programs the borrower doesn't qualify for can be shown with the specific reason:
+- "Minimum 3 completed projects required" (experience threshold)
+- "Maximum LTV exceeded" (loan amount too high relative to value)
+- "Program not available in this state" (geographic restriction)
+
+This transparency helps borrowers understand what they'd need to change to qualify.
+
+---
+
+## Program Comparison
+
+When multiple programs qualify, borrowers can compare side-by-side:
+- Rate ranges
+- Term lengths
+- LTV limits
+- Prepayment penalties
+- Required documentation
+
+---
+
+## Transition to Phase 2
+
+Clicking "Apply Now" on a program card:
+1. Stores the selected program in session
+2. Redirects to `/create-account` (new borrowers) or `/borrower-info` (authenticated)
+3. Phase 2 begins — authenticated, PII collection enabled
+
+---
+
+## Related Documentation
+
+- [Discovery Flow](discovery-flow.md) — the question flow preceding results
+- [Account Creation](account-creation.md) — what happens when borrower clicks "Apply"
+- [Rate Configuration](../skiplogic-engine/rates.md) — how rates are determined
+- [Eligibility Thresholds](../skiplogic-engine/thresholds.md) — qualification criteria
+

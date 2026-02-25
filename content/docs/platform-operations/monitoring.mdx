@@ -1,0 +1,63 @@
+---
+title: "System Monitoring & Health"
+description: "Monitoring the LoanForge platform covers health endpoints, Azure App Service metrics, error logging, performance monitoring, database health, storage utilization, and incident response. The platfor..."
+---
+
+
+## Overview
+
+Monitoring the LoanForge platform covers health endpoints, Azure App Service metrics, error logging, performance monitoring, database health, storage utilization, and incident response. The platform exposes health endpoints for automated monitoring and alerting.
+
+---
+
+## Health Endpoints
+
+| Endpoint | Purpose | Auth Required |
+|----------|---------|---------------|
+| `/health` | Basic application health check | No |
+| `/api/health` | API health with dependency checks | No |
+
+---
+
+## Key Monitoring Areas
+
+| Area | What to Monitor | Tool |
+|------|----------------|------|
+| API performance | Response times, error rates, throughput | Azure App Service Metrics |
+| Database | Connection pool, query performance, DTU usage | Azure SQL Metrics |
+| Storage | Blob storage utilization, request rates | Azure Storage Metrics |
+| AI services | API call latency, error rates, cost accumulation | Custom AI cost tracking |
+| Email delivery | ACS send success/failure rates | Azure Communication Services |
+| Authentication | Failed login attempts, token validation errors | Azure Entra ID logs |
+
+---
+
+## Alerting Thresholds
+
+| Metric | Warning | Critical |
+|--------|---------|----------|
+| API response time (p95) | > 2s | > 5s |
+| API error rate | > 1% | > 5% |
+| Database DTU usage | > 70% | > 90% |
+| Storage utilization | > 70% | > 90% |
+| Failed login rate | > 10/hour | > 50/hour |
+
+---
+
+## Incident Response
+
+1. Alert triggered → on-call engineer notified
+2. Identify scope (single tenant vs platform-wide)
+3. Check health endpoints and Azure portal metrics
+4. Review application logs in Azure App Service
+5. If database-related: check Azure SQL performance insights
+6. Communicate status to affected tenants
+7. Post-incident: root cause analysis and prevention measures
+
+---
+
+## Related Documentation
+
+- [Platform Operations Overview](overview.md)
+- [Environment Setup](../getting-started/environment-setup.md)
+

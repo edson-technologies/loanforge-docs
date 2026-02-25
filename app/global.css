@@ -1,0 +1,206 @@
+/* File: app/global.css */
+/* Version: 2026.2.001 | Path: C:\Code\loanforge-docs\app\global.css */
+/* LoanForge Documentation — Brand Tokens & Global Styles */
+/* Powered by skipLogic™ · Edson Technologies */
+
+@import "tailwindcss";
+@import "fumadocs-ui/style.css";
+
+/* ═══════════════════════════════════════════════════════════
+   LoanForge Brand Token Overrides
+   Dark-first aesthetic: slate-950 canvas, amber-500 accents
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand colors */
+  --lf-amber: 245 158 11;
+  --lf-amber-light: 251 191 36;
+  --lf-amber-glow: 245 158 11 / 0.15;
+  --lf-slate-950: 2 6 23;
+  --lf-slate-900: 15 23 42;
+  --lf-slate-800: 30 41 59;
+  --lf-slate-700: 51 65 85;
+  --lf-slate-400: 148 163 184;
+  --lf-slate-200: 226 232 240;
+
+  /* Fumadocs theme overrides — dark mode primary */
+  --fd-primary: var(--lf-amber);
+  --fd-background: var(--lf-slate-950);
+  --fd-foreground: var(--lf-slate-200);
+  --fd-muted: var(--lf-slate-800);
+  --fd-muted-foreground: var(--lf-slate-400);
+  --fd-card: var(--lf-slate-900);
+  --fd-card-foreground: var(--lf-slate-200);
+  --fd-border: var(--lf-slate-800);
+
+  /* Accent surfaces */
+  --lf-surface-raised: rgba(15, 23, 42, 0.8);
+  --lf-surface-overlay: rgba(2, 6, 23, 0.95);
+  --lf-glow-amber: 0 0 40px rgba(245, 158, 11, 0.08);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Typography — Outfit (display) + Source Sans 3 (body)
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  body {
+    font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: rgb(var(--lf-slate-950));
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Outfit", system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre {
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Custom scrollbar (dark theme)
+   ═══════════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--lf-slate-950));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--lf-slate-700));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--lf-slate-400));
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Ambient glow effects
+   ═══════════════════════════════════════════════════════════ */
+
+.lf-glow {
+  box-shadow: var(--lf-glow-amber);
+}
+
+.lf-glow-text {
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Noise texture overlay for depth
+   ═══════════════════════════════════════════════════════════ */
+
+.lf-noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Page transition animation
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lf-animate-in {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MDX content callout boxes
+   ═══════════════════════════════════════════════════════════ */
+
+.callout-tip {
+  border-left: 3px solid rgb(var(--lf-amber));
+  background: rgba(245, 158, 11, 0.05);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+}
+
+.callout-warning {
+  border-left: 3px solid #ef4444;
+  background: rgba(239, 68, 68, 0.05);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+}
+
+.callout-info {
+  border-left: 3px solid #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.5rem 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AI Chat widget styles
+   ═══════════════════════════════════════════════════════════ */
+
+.lf-chat-bubble {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+}
+
+.lf-chat-panel {
+  position: fixed;
+  bottom: 5rem;
+  right: 1.5rem;
+  width: min(420px, calc(100vw - 3rem));
+  max-height: min(600px, calc(100vh - 8rem));
+  z-index: 50;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgb(var(--lf-slate-700)),
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    var(--lf-glow-amber);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Print styles
+   ═══════════════════════════════════════════════════════════ */
+
+@media print {
+  .lf-chat-bubble,
+  .lf-chat-panel,
+  nav,
+  aside {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  main {
+    max-width: 100%;
+  }
+}

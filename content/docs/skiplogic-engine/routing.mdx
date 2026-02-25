@@ -1,0 +1,55 @@
+---
+title: "Conditional Routing Rules"
+description: "Routing rules are what make skipLogic™ intelligent. They define conditional logic that shows or hides questions based on previous answers, creating dynamic branching paths that adapt to each borrow..."
+---
+
+## Overview
+Routing rules are what make skipLogic™ intelligent. They define conditional logic that shows or hides questions based on previous answers, creating dynamic branching paths that adapt to each borrower's profile.
+
+## Rule Structure
+Each routing rule consists of:
+| Component | Description | Example |
+|-----------|-------------|---------|
+| Source Field | The question whose answer triggers the rule | `property_type` |
+| Condition | The comparison operator | `equals`, `contains`, `greaterThan` |
+| Value | The answer that triggers the rule | `"investment"` |
+| Target Field | The question affected by the rule | `rental_income` |
+| Action | What happens to the target | `show` or `hide` |
+
+## Condition Operators
+| Operator | Description | Use With |
+|----------|-------------|----------|
+| `equals` | Exact match | Select fields |
+| `notEquals` | Not equal | Select fields |
+| `contains` | Contains value | Multi-select |
+| `greaterThan` | Above threshold | Number/currency |
+| `lessThan` | Below threshold | Number/currency |
+| `between` | Within range | Number/currency |
+| `isEmpty` | No answer | Any field |
+| `isNotEmpty` | Has answer | Any field |
+
+## Common Routing Patterns
+
+### Program-Based Branching
+- "Fix & Flip" selected → show rehab budget questions, hide rental income
+- "Ground-Up Construction" selected → show construction timeline, permit questions
+- "DSCR" selected → show rental income, vacancy rate, DSCR-specific questions
+
+### Experience-Based Branching
+- Experience < 3 projects → show additional documentation requirements
+- Experience > 10 projects → skip experience detail questions
+
+### Property-Based Branching
+- Multifamily → show unit count, rent roll questions
+- Vacant Land → show construction-specific questions
+- Condo → show HOA questions
+
+## Testing Routing
+Use the routing page to test rule combinations:
+1. Select simulated answers for source fields
+2. See which target fields would show/hide
+3. Verify the complete path through discovery
+
+## Related Documentation
+- [Questions](questions.md) | [Discovery Flow](../borrower-workflows/discovery-flow.md) | [Thresholds](thresholds.md)
+

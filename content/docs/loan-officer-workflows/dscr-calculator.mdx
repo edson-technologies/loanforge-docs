@@ -1,0 +1,56 @@
+---
+title: "DSCR Calculator"
+description: "The DSCR (Debt-Service Coverage Ratio) calculator helps LOs model rental income against debt obligations. DSCR = Net Operating Income / Total Debt Service. A DSCR above 1.0 means the property gener..."
+---
+
+
+## Overview
+
+The DSCR (Debt-Service Coverage Ratio) calculator helps LOs model rental income against debt obligations. DSCR = Net Operating Income / Total Debt Service. A DSCR above 1.0 means the property generates enough income to cover its debt payments.
+
+---
+
+## Calculator Inputs
+
+| Input | Description |
+|-------|-------------|
+| Gross Rental Income | Total monthly/annual rent |
+| Vacancy Rate | Expected vacancy percentage (typically 5-10%) |
+| Property Taxes | Annual property tax |
+| Insurance | Annual property insurance |
+| HOA/Condo Fees | Monthly association fees |
+| Management Fee | Property management percentage |
+| Maintenance Reserve | Annual maintenance allocation |
+| Loan Amount | Requested loan amount |
+| Interest Rate | Projected rate |
+| Loan Term | Amortization period |
+
+---
+
+## Calculation
+
+```
+Gross Income = Monthly Rent × 12
+Effective Gross Income = Gross Income × (1 - Vacancy Rate)
+Operating Expenses = Taxes + Insurance + HOA + Management + Maintenance
+Net Operating Income (NOI) = Effective Gross Income - Operating Expenses
+Annual Debt Service = Monthly Payment × 12
+DSCR = NOI / Annual Debt Service
+```
+
+---
+
+## Threshold Comparison
+
+The calculator compares the calculated DSCR against program thresholds:
+- DSCR ≥ 1.25 — Strong qualification
+- DSCR 1.0-1.24 — Marginal, may require compensating factors
+- DSCR < 1.0 — Does not qualify for DSCR program
+
+---
+
+## Related Documentation
+
+- [Eligibility Thresholds](../skiplogic-engine/thresholds.md) — program thresholds
+- [Scorecard](scorecard.md) — deal quality assessment
+

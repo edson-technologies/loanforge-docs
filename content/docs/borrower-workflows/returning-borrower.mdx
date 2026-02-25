@@ -1,0 +1,84 @@
+---
+title: "Returning Borrower Fast-Track"
+description: "Returning borrowers are detected automatically when they sign in and routed to a streamlined welcome-back experience. Previously answered questions are pre-filled using FieldKeyPolicies, and only s..."
+---
+
+
+## Overview
+
+Returning borrowers are detected automatically when they sign in and routed to a streamlined welcome-back experience. Previously answered questions are pre-filled using FieldKeyPolicies, and only stale or new fields require re-entry. This fast-track can skip dozens of discovery questions, reducing application time from 15+ minutes to as little as 3 minutes.
+
+---
+
+## How It Works
+
+### Detection
+
+1. Borrower signs in on the Apply app
+2. `useReturningBorrowerCheck` hook queries `/api/borrower-profile`
+3. If a profile with `UserPersistentResponses` exists → borrower is returning
+4. `EntryRouter` redirects to `/welcome-back` instead of starting fresh discovery
+
+### Profile Confirmation
+
+The welcome-back page displays the borrower's stored profile data:
+- Personal information (name, entity details)
+- Experience level and track record summary
+- Previous property preferences
+- Contact information
+
+Borrowers can:
+- **Confirm all** — proceed with stored data, fast-track enabled
+- **Edit specific fields** — update changed information before proceeding
+- **Start fresh** — opt out of fast-track and go through full discovery
+
+### Fast-Track Skip Logic
+
+When discovery begins with fast-track enabled:
+1. `useDiscoverySession` checks each question against `UserPersistentResponses`
+2. Questions with valid (non-stale) stored answers are auto-filled and skipped
+3. A banner shows: "⚡ N questions fast-tracked from your profile"
+4. Only questions with no stored answer, stale answers, or new questions appear
+
+### Field Staleness Policies
+
+The `FieldKeyPolicies` table (124 policies, 58 reusable fields across 6 categories) controls how long each answer remains valid:
+
+| Category | Example Fields | Staleness Window |
+|----------|---------------|-----------------|
+| Identity | Name, DOB, SSN | 365 days |
+| Financial | Income, assets | 90 days |
+| Property | Previous addresses | 180 days |
+| Experience | Track record | 180 days |
+| Preferences | Loan type, timeline | 30 days |
+| Contact | Email, phone | 180 days |
+
+When a field exceeds its staleness window, it requires re-confirmation even in fast-track mode.
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/api/borrower-profile` | Get persistent profile for current user |
+| `POST` | `/api/borrower-profile/confirm` | Confirm profile, update edited fields |
+
+---
+
+## Troubleshooting
+
+| Issue | Cause | Resolution |
+|-------|-------|------------|
+| Not detected as returning | No persistent profile stored | Previous application may not have completed profile save |
+| Fields showing as stale | Staleness window exceeded | Borrower needs to re-confirm those fields |
+| Fast-track not skipping questions | New questions added since last application | New questions have no stored answers |
+
+---
+
+## Related Documentation
+
+- [Discovery Flow](discovery-flow.md) — full discovery process
+- [Field Key Policies](../skiplogic-engine/field-key-policies.md) — staleness configuration
+- [Borrower Portal](borrower-portal.md) — post-submission experience
+

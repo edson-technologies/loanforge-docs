@@ -1,0 +1,38 @@
+---
+title: "Authentication Architecture"
+description: "Authentication uses Azure Entra ID with MSAL (Microsoft Authentication Library) for both Portal (internal) and Apply (borrower-facing) apps. JWT tokens are validated by the .NET API middleware."
+---
+
+## Overview
+Authentication uses Azure Entra ID with MSAL (Microsoft Authentication Library) for both Portal (internal) and Apply (borrower-facing) apps. JWT tokens are validated by the .NET API middleware.
+
+## Authentication Flow
+```
+User → MSAL Login Redirect → Entra ID → Auth Code → Token Exchange → JWT
+    ↓
+API validates JWT → Extracts claims → Matches TenantUsers → Authorized
+```
+
+## Critical Claim Extraction
+.NET JWT middleware remaps standard claim names to full URIs. This is a critical implementation detail:
+
+| JWT Claim | .NET ClaimsPrincipal Type | Use |
+|-----------|--------------------------|-----|
+| `oid` | `http://schemas.microsoft.com/identity/claims/objectidentifier` | User's Object ID — use this for TenantUsers lookup |
+| `sub` | `ClaimTypes.NameIdentifier` | Opaque pairwise ID — do NOT use for user lookup |
+
+**Always extract OID using the full URI first**, with short `"oid"` as fallback:
+```csharp
+var oid = user.FindFirst("http://schemas.microsoft.com/identity/claims/objectidentifier")?.Value
+       ?? user.FindFirst("oid")?.Value;
+```
+
+## MSAL in Next.js
+The Apply and Portal apps use custom MSAL integration for Next.js App Router:
+- Custom `useMsalAuth()` hook (not direct `@azure/msal-react` which causes SSR issues)
+- Client-side `useEffect` initialization to avoid SSR stub instances
+- `acquireTokenSilent` with fallback to `acquireTokenRedirect`
+
+## Related Documentation
+- [Security Model](security-model.md) | [Entra ID Integration](../integrations/azure-ad-entra.md) | [User Provisioning](../getting-started/user-provisioning.md)
+

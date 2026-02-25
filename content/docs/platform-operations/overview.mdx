@@ -1,0 +1,51 @@
+---
+title: "Platform Operations Overview"
+description: "Platform operations exist above the tenant layer — they manage the multi-tenant LoanForge deployment itself. Platform users are Edson Technologies staff who onboard tenants, manage billing, monitor..."
+---
+
+
+## Overview
+
+Platform operations exist above the tenant layer — they manage the multi-tenant LoanForge deployment itself. Platform users are Edson Technologies staff who onboard tenants, manage billing, monitor platform health, and handle cross-tenant analytics. Platform routes bypass `TenantResolutionMiddleware` and use `[PlatformAuthorize]` for security.
+
+---
+
+## Platform vs Tenant Separation
+
+| Aspect | Platform Level | Tenant Level |
+|--------|---------------|-------------|
+| **Users** | Edson Technologies staff (PlatformUsers table) | Lending company employees (TenantUsers table) |
+| **Routes** | `/api/platform/*` | All other `/api/*` routes |
+| **Middleware** | Bypasses TenantResolutionMiddleware | Passes through TenantResolutionMiddleware |
+| **Auth** | `[PlatformAuthorize]` attribute | `[Authorize(Roles)]` attribute |
+| **Data scope** | Cross-tenant (all tenants visible) | Single tenant (isolated by TenantId) |
+| **Portal access** | `/admin/owner/*` pages | All other portal pages |
+
+---
+
+## Platform Roles
+
+| Role | Capabilities |
+|------|-------------|
+| **SuperAdmin** | Full platform control — tenant CRUD, user management, configuration, billing, analytics |
+| **Support** | Read-only tenant access for customer support — view tenant details, user lookups, diagnostics |
+| **Finance** | Billing and subscription management — invoicing, payment tracking, plan changes |
+
+---
+
+## Platform Domain
+
+Platform operations are accessed via `api.edsontechnologies.com` — the platform-level API domain. This domain is NOT mapped to any tenant, which is why tenant middleware must be bypassed.
+
+---
+
+## Related Documentation
+
+- [Tenant Onboarding](tenant-onboarding.md)
+- [Tenant Management](tenant-management.md)
+- [Platform Analytics](platform-analytics.md)
+- [Billing](billing.md)
+- [Platform User Management](platform-users.md)
+- [System Monitoring](monitoring.md)
+- [Platform Endpoint Security](../security-compliance/platform-rbac.md)
+

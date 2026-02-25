@@ -1,0 +1,93 @@
+---
+title: "Loan Discovery (skipLogic™ Engine)"
+description: "The skipLogic™ discovery engine is the heart of the LoanForge borrower experience. It uses a 2-phase security architecture where Phase 1 (discovery) is completely unauthenticated — borrowers can ex..."
+---
+
+
+## Overview
+
+The skipLogic™ discovery engine is the heart of the LoanForge borrower experience. It uses a 2-phase security architecture where Phase 1 (discovery) is completely unauthenticated — borrowers can explore qualifying loan programs without creating an account or sharing any personally identifiable information.
+
+The engine currently supports 169 discovery questions with sophisticated conditional routing logic across seven loan programs: DSCR, Fix & Flip, Bridge, Ground-Up Construction, Construction-to-Permanent, Cash-Out Refinance, and commercial programs.
+
+---
+
+## How Discovery Works
+
+### The Question Flow
+
+1. **Borrower visits** `apply.\{tenant-domain\}.com` and clicks "Get Started"
+2. **skipLogic™ loads** the discovery question set configured for this tenant
+3. **Questions appear one at a time**, with each answer potentially changing which questions come next
+4. **Conditional routing** shows/hides questions based on previous answers:
+   - Selected "Fix & Flip" → show rehab budget questions, hide rental income questions
+   - Selected "2-4 Units" → show unit-specific questions
+   - Selected "Entity" for borrower type → show entity detail questions
+5. **Program matching** runs in real-time as answers accumulate
+6. **Results page** displays all qualifying programs with preliminary terms
+
+### Question Types
+
+| Type | Example | Validation |
+|------|---------|------------|
+| Single Select | "What type of property?" | Required selection |
+| Multi Select | "Which programs interest you?" | At least one selected |
+| Number | "Estimated property value?" | Min/max range |
+| Text | "Property address" | Required, with Azure Maps autocomplete |
+| Date | "Expected closing date" | Valid date, future only |
+| Currency | "Desired loan amount" | Positive number, formatted |
+
+### Session Management
+
+Discovery sessions are tracked via `sessionStorage` in the browser:
+- `discoverySessionId` — unique session identifier
+- `discoveryResponses` — accumulated answers
+- Sessions persist across page refreshes but not browser close
+- No server-side PII storage during Phase 1
+
+---
+
+## Phase 1 Security Model
+
+Discovery is designed so that **zero PII** is collected or stored before authentication:
+
+| Data Collected | Stored Where | PII? |
+|---------------|-------------|------|
+| Property type, unit count | Session only | No |
+| Loan amount, property value | Session only | No |
+| Experience level | Session only | No |
+| Property address | Session only | Borderline — no name attached |
+| Borrower name, SSN, DOB | **NOT collected in Phase 1** | N/A |
+
+This separation is critical for compliance — a borrower can explore programs without triggering any data protection obligations.
+
+---
+
+## AI Enhancements (Phase 6)
+
+The skipLogic™ AI enhancements add intelligence to the discovery process:
+
+- **Program Prediction (6a):** After 3-4 answers, AI predicts qualifying programs with confidence scores in real-time
+- **Dynamic Question Ordering (6b):** AI reorders remaining questions to maximize information gain
+- **Pre-Qualification Estimates (6c):** AI generates preliminary terms (rate range, max LTV) during discovery
+
+---
+
+## Troubleshooting
+
+| Issue | Cause | Resolution |
+|-------|-------|------------|
+| Questions not loading | API unreachable or no questions configured | Check network; verify questions exist in skipLogic™ config |
+| Stuck on a question | Validation failing silently | Check browser console for validation errors |
+| No programs match | Borrower's profile doesn't meet any thresholds | Review threshold configuration in `/ildp/thresholds` |
+| Discovery restarting | sessionStorage cleared | Browser was closed; sessions don't persist |
+
+---
+
+## Related Documentation
+
+- [Discovery Results](discovery-results.md) — what happens after discovery
+- [Returning Borrower Fast-Track](returning-borrower.md) — expedited flow for returning borrowers
+- [skipLogic™ Engine Overview](../skiplogic-engine/overview.md) — admin configuration
+- [Conditional Routing](../skiplogic-engine/routing.md) — how routing rules work
+

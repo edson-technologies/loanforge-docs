@@ -1,0 +1,43 @@
+---
+title: "Security Architecture"
+description: "LoanForge employs defense-in-depth security across four layers: request-level tenant resolution, controller-level tenant context, query-level data filtering, and role-based access control via Azure..."
+---
+
+## Overview
+LoanForge employs defense-in-depth security across four layers: request-level tenant resolution, controller-level tenant context, query-level data filtering, and role-based access control via Azure Entra ID.
+
+## Security Layers
+
+### Layer 1: TenantResolutionMiddleware
+Every API request passes through middleware that:
+1. Extracts the `Origin` or `Referer` header
+2. Matches the domain against the Tenants table
+3. Sets `TenantId` in the request context via `ITenantAccessor`
+4. Rejects requests with no matching tenant (except platform routes)
+
+### Layer 2: BaseController Inheritance
+All tenant-scoped controllers inherit from `BaseController` which:
+- Requires `ITenantAccessor` via constructor injection
+- Exposes `TenantId` property to all controller actions
+- Ensures no controller can accidentally operate without tenant context
+
+### Layer 3: Query-Level TenantId Filtering
+Every database query includes `WHERE TenantId = @tenantId`:
+- EF Core global query filters on key entities
+- Dapper queries with explicit TenantId parameters
+- No query can return data from another tenant
+
+### Layer 4: Role-Based Access Control
+- `[Authorize(Roles = "Admin,LoanOfficer")]` on controller actions
+- Entra ID JWT tokens carry role claims
+- TenantUsers table maps OID → TenantId + Role
+
+## Critical Security Rule
+**Domain-based tenant resolution is NOT secure for authenticated requests.** For authenticated requests, ALWAYS verify user membership in the TenantUsers table. Domain resolution is only for initial routing.
+
+## Platform Route Exception
+Routes under `/api/platform/*` bypass TenantResolutionMiddleware by design. Security for these routes relies entirely on `[Authorize]` + `[PlatformAuthorize]` attributes. See [Platform Endpoint Security](platform-rbac.md).
+
+## Related Documentation
+- [Authentication](authentication.md) | [RBAC](authorization-rbac.md) | [Data Isolation](data-isolation.md)
+

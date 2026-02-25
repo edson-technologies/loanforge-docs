@@ -1,0 +1,33 @@
+---
+title: "Embed Configurations"
+description: "Embed configurations allow tenants to create embeddable discovery widgets for partner websites, landing pages, and lead capture funnels. Partners can embed a LoanForge discovery widget that feeds a..."
+---
+
+## Overview
+Embed configurations allow tenants to create embeddable discovery widgets for partner websites, landing pages, and lead capture funnels. Partners can embed a LoanForge discovery widget that feeds applications back to the tenant.
+
+## Embed Types
+| Type | Description | Use Case |
+|------|-------------|----------|
+| Full Discovery | Complete skipLogic™ flow in iframe | Partner websites |
+| Quick Quote | Abbreviated 3-5 question flow | Landing pages |
+| Lead Capture | Basic info collection → redirect | Marketing funnels |
+
+## Configuration Options
+- Widget dimensions (responsive or fixed)
+- Color theme (match partner site or tenant branding)
+- Starting question (skip to specific point in flow)
+- Redirect URL after completion
+- UTM parameter passthrough for attribution
+
+## Embed Code
+Each configuration generates an embed snippet:
+```html
+<iframe src="https://apply.company.com/embed/{config-id}" 
+        width="100%" height="600" frameborder="0">
+</iframe>
+```
+
+## Related Documentation
+- [Discovery Flow](../borrower-workflows/discovery-flow.md) | [Branding](../getting-started/branding-customization.md)
+

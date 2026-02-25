@@ -1,0 +1,35 @@
+---
+title: "Rate & Pricing Configuration"
+description: "Rate configuration manages the pricing displayed to borrowers during discovery results. Rates are organized by program, then by qualification tier based on borrower profile (LTV, credit score, expe..."
+---
+
+## Overview
+Rate configuration manages the pricing displayed to borrowers during discovery results. Rates are organized by program, then by qualification tier based on borrower profile (LTV, credit score, experience, DSCR).
+
+## Rate Structure
+### Rate Sheets
+Each program has a rate sheet with tiers:
+| Tier | LTV Range | Rate Range | Points |
+|------|-----------|------------|--------|
+| Tier 1 | ≤ 65% | 7.25-7.75% | 1.0 |
+| Tier 2 | 65-70% | 7.50-8.25% | 1.5 |
+| Tier 3 | 70-75% | 8.00-8.75% | 2.0 |
+
+### Fee Buckets
+Origination fees and processing fees tied to rate tiers — borrowers choosing lower rates may pay higher points and vice versa.
+
+### Pricing Tiers
+Pricing varies by:
+- LTV ratio
+- Credit score band
+- Borrower experience level
+- DSCR ratio (for rental programs)
+- Property type
+- Loan amount
+
+## Display Rules
+The discovery results page shows rate ranges (not exact rates) because final pricing depends on full underwriting. The display format: "Estimated Rate: 7.25% - 8.50%"
+
+## Related Documentation
+- [Discovery Results](../borrower-workflows/discovery-results.md) | [Fee Configuration](../admin-configuration/fee-configuration.md) | [Thresholds](thresholds.md)
+

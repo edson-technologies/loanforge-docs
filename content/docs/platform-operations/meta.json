@@ -1,0 +1,13 @@
+{
+  "title": "Platform Operations",
+  "pages": [
+    "index",
+    "overview",
+    "tenant-onboarding",
+    "tenant-management",
+    "platform-analytics",
+    "billing",
+    "platform-users",
+    "monitoring"
+  ]
+}

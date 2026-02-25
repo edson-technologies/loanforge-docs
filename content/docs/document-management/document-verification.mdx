@@ -1,0 +1,28 @@
+---
+title: "AI Document Verification"
+description: "After classification, AI verifies document validity — checking dates, name consistency, amounts, and completeness. Issues are flagged before reaching underwriting."
+---
+
+## Overview
+After classification, AI verifies document validity — checking dates, name consistency, amounts, and completeness. Issues are flagged before reaching underwriting.
+
+## Verification Checks
+| Check | What's Verified | Example |
+|-------|----------------|---------|
+| Date Range | Document covers required period | Bank statement must cover last 60 days |
+| Expiration | Document not expired | Insurance policy within validity |
+| Name Match | Names match application | Bank account name matches borrower name |
+| Amount Consistency | Financial figures align | Stated income matches pay stubs |
+| Completeness | All pages present | Multi-page statement has all pages |
+| Freshness | Within acceptable age | Document not older than staleness window |
+
+## Verification Pipeline
+1. Document classified → verification prompt generated
+2. GPT-4o analyzes document content against application data
+3. Structured response: `\{ valid, issues[], confidence, reasoning \}`
+4. Issues flagged on document record with severity (warning/error)
+5. LO reviews flagged issues in Document Review interface
+
+## Related Documentation
+- [Document Classification](document-classification.md) | [Document Health](../loan-officer-workflows/document-health.md) | [Document Review](../loan-officer-workflows/document-review.md)
+

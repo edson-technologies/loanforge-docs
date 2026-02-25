@@ -1,0 +1,60 @@
+---
+title: "Tenant Management"
+description: "Ongoing tenant management covers viewing all tenants on the platform, accessing individual tenant details, monitoring health metrics, managing feature flags, and handling support escalations. The t..."
+---
+
+
+## Overview
+
+Ongoing tenant management covers viewing all tenants on the platform, accessing individual tenant details, monitoring health metrics, managing feature flags, and handling support escalations. The tenant management interface is accessible only to platform users with SuperAdmin or Support roles.
+
+---
+
+## Tenant List View
+
+The tenant management page displays:
+
+| Column | Description |
+|--------|-------------|
+| Tenant Name | Company display name |
+| Slug | Short identifier |
+| Status | Active / Suspended / Trial |
+| Plan | Starter / Professional / Enterprise |
+| Users | Number of active TenantUsers |
+| Applications | Total loan applications |
+| Last Activity | Most recent user action |
+| Created | Onboarding date |
+
+---
+
+## Tenant Detail View
+
+Selecting a tenant provides:
+
+- **Profile:** Name, domains, branding, contact info
+- **Users:** List of TenantUsers with roles and last login
+- **Metrics:** Application volume, conversion rates, AI usage
+- **Configuration:** Feature flags, plan limits, AI thresholds
+- **Audit Log:** Recent tenant-scoped audit events
+- **Billing:** Current plan, usage, payment status
+
+---
+
+## Tenant Actions
+
+| Action | Role Required | Description |
+|--------|--------------|-------------|
+| View details | Support, SuperAdmin | Read-only tenant information |
+| Edit configuration | SuperAdmin | Modify feature flags, plan, limits |
+| Suspend tenant | SuperAdmin | Temporarily disable tenant access |
+| Reactivate tenant | SuperAdmin | Restore suspended tenant |
+| Delete tenant | SuperAdmin (with confirmation) | Permanent removal (rarely used) |
+
+---
+
+## Related Documentation
+
+- [Platform Operations Overview](overview.md)
+- [Tenant Onboarding](tenant-onboarding.md)
+- [Platform Analytics](platform-analytics.md)
+

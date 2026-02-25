@@ -1,0 +1,36 @@
+---
+title: "Vision Analysis Service (Phase 2)"
+description: "\"The brain\" — a task-agnostic GPT-4o vision wrapper. Accepts any visual input, applies task-specific system prompts, and returns structured JSON. The system prompts are the real IP."
+---
+
+## Overview
+"The brain" — a task-agnostic GPT-4o vision wrapper. Accepts any visual input, applies task-specific system prompts, and returns structured JSON. The system prompts are the real IP.
+
+## Architecture
+```
+Input: Page image(s) + Task-specific system prompt
+    ↓
+GPT-4o Vision API call
+    ↓
+Structured JSON output with defined schema
+    ↓
+Downstream handler (classification, verification, template import, etc.)
+```
+
+## Task Types
+| Task | System Prompt Focus |
+|------|-------------------|
+| Document Classification | Identify document type from visual analysis |
+| Document Verification | Validate dates, names, amounts, completeness |
+| Template Import | Convert scanned template to TemplateJson blocks |
+| Underwriting Analysis | Analyze loan package for risk factors |
+
+## Key Principles
+- **Structured output always** — JSON with defined schemas, no free-text parsing
+- **Confidence scores on everything** — every AI decision includes confidence
+- **Prompts are IP** — version-controlled, tested, and treated like source code
+- **Format-agnostic** — if a feature only works with .docx, it's incomplete
+
+## Related Documentation
+- [Document Intelligence](document-intelligence.md) | [Prompt Management](prompt-management.md)
+

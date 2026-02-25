@@ -1,0 +1,57 @@
+---
+title: "Account Executive Sub-Branding"
+description: "Account Executive (AE) sub-branding enables individual loan officers to have custom-branded Apply portals — for example, `apply.lucasedson.com` — while all application data flows back to the parent..."
+---
+
+
+## Overview
+
+Account Executive (AE) sub-branding enables individual loan officers to have custom-branded Apply portals — for example, `apply.lucasedson.com` — while all application data flows back to the parent tenant (e.g., Edson Group). This is a white-label-within-white-label capability: the tenant company provides the infrastructure, and individual AEs personalize the borrower experience.
+
+---
+
+## Architecture
+
+```
+Borrower visits apply.lucasedson.com
+  → DNS resolves to LoanForge Apply app
+  → API resolves domain → checks AE branding table
+    → Found: returns AE-specific branding (logo, colors, AE name)
+    → Not found: falls back to parent tenant branding
+  → Apply app renders with AE branding
+  → All data saved with parent tenant's TenantId
+```
+
+---
+
+## Data Model (Planned)
+
+| Table | Purpose |
+|-------|---------|
+| `AccountExecutiveDomains` | Maps AE custom domains to AE user IDs and parent tenants |
+| `AEBranding` | Stores AE-specific logos, colors, display names |
+
+---
+
+## Setup Workflow
+
+1. AE requests custom domain from tenant admin
+2. Admin creates domain record in AE branding table
+3. DNS CNAME configured for AE domain → LoanForge Apply app
+4. AE uploads custom logo and selects brand colors
+5. Borrowers accessing AE domain see personalized branding
+6. All application data routes to parent tenant
+
+---
+
+## Current Status
+
+AE sub-branding is on the development roadmap (see `todo.md` → Features & Architecture → Option C). The API-driven app identity pattern is designed to support this — `/api/tenants/current` returns branding based on domain resolution, and the AE branding table extends this to individual agents.
+
+---
+
+## Related Documentation
+
+- [Branding Customization](../getting-started/branding-customization.md)
+- [Tenant Settings](../admin-configuration/tenant-settings.md)
+

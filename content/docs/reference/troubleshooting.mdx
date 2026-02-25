@@ -1,0 +1,56 @@
+---
+title: "Troubleshooting Guide"
+description: "Troubleshooting Guide — LoanForge Documentation"
+---
+
+
+## Authentication Issues
+
+| Problem | Cause | Solution |
+|---------|-------|---------|
+| 401 Unauthorized on all API calls | Token expired or wrong audience | Verify `AzureAd__ClientId` matches app registration; check token at jwt.ms |
+| "User not found" after successful login | OID claim not matching TenantUsers.UserId | Verify Entra Object ID matches the UserId in TenantUsers table |
+| CORS error on token acquisition | Redirect URI not registered | Add exact redirect URI to Entra app registration |
+| SSR hydration error | Direct MSAL import in App Router | Use `useMsalAuth()` custom hook instead of `@azure/msal-react` |
+
+## Tenant Issues
+
+| Problem | Cause | Solution |
+|---------|-------|---------|
+| 404 on all API calls from new domain | Domain not in Tenants table | Add domain to Tenants table; verify DNS CNAME |
+| 500 error on `/api/tenants/current` | TenantResolutionMiddleware can't resolve host | Verify domain is configured in Tenants table |
+| Data from wrong tenant appearing | Missing TenantId filter in query | Check EF global query filter; verify BaseController inheritance |
+
+## Document Issues
+
+| Problem | Cause | Solution |
+|---------|-------|---------|
+| Upload fails with 413 | File too large | Check App Service request size limits (default 30MB) |
+| Upload fails with 400 | Unsupported file type | Verify file extension is in allowed list |
+| Generated PDF is blank | Template binding errors | Check template merge field names match application data |
+| Signature link expired | Token TTL exceeded | Generate new signature request |
+
+## AI Issues
+
+| Problem | Cause | Solution |
+|---------|-------|---------|
+| Classification returns "Unknown" | Low confidence on document type | Review confidence thresholds; check if document type is in taxonomy |
+| AI processing returns 500 | Azure OpenAI endpoint misconfigured | Verify endpoint URL and API key in configuration |
+| Cost tracking shows $0 | Cost logger not awaited (fire-and-forget bug) | Ensure `await _costLogger.LogAsync(...)` is awaited |
+
+## Build & Deployment
+
+| Problem | Cause | Solution |
+|---------|-------|---------|
+| CS7036 constructor error | Missing `: base(tenantAccessor)` | Add base constructor call to derived controller |
+| "Invalid column name" in SQL | Missing `GO` between schema changes | Add `GO` after every `ALTER TABLE` before referencing new columns |
+| EF "already exists" errors | Running migration on schema created by EF auto-migration | Use `IF NOT EXISTS` checks in manual SQL scripts |
+
+---
+
+## Related Documentation
+
+- [Authentication Architecture](../security-compliance/authentication.md)
+- [Environment Setup](../getting-started/environment-setup.md)
+- [System Monitoring](../platform-operations/monitoring.md)
+

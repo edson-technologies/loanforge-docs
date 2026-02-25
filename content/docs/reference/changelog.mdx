@@ -1,0 +1,60 @@
+---
+title: "Release Notes & Changelog"
+description: "Release Notes & Changelog — LoanForge Documentation"
+---
+
+
+## Versioning
+
+LoanForge uses Calendar Versioning (CalVer): **YYYY.M.patch**
+
+- `2026.2.013` = Year 2026, Month 2 (February), patch 13
+- Patch numbers increment with each change within the month
+- Major version resets each calendar month
+
+---
+
+## Recent Releases
+
+### 2026.2 (February 2026)
+
+**Multi-Tenant Architecture**
+- Complete multi-tenant security architecture with TenantResolutionMiddleware
+- BaseController inheritance pattern for all tenant-scoped controllers
+- PlatformUsers and PlatformAuthorize for super-admin operations
+- Domain-based tenant resolution with TenantUsers membership verification
+
+**AI Intelligence Roadmap (Phases 1-10)**
+- DocumentIntelligenceService (Phase 1) — Azure Document Intelligence integration
+- VisionAnalysisService (Phase 2) — GPT-4o vision wrapper
+- Template Import v2 (Phase 3) — Vision-first pipeline
+- Document Classification (Phase 4) — Auto-classification with confidence scoring
+- Document Verification (Phase 5) — Automated validation checks
+- Program Prediction (Phase 6a) — Real-time eligibility prediction
+- Pre-Qualification Estimates (Phase 6c) — Preliminary terms generation
+- Returning Borrower Intelligence (Phase 6d) — Fast-track with staleness detection
+- Condition Auto-Fulfillment (Phase 7) — Document-to-condition matching
+- AI Underwriting Assistant (Phase 9) — Memo generation and risk flagging
+- Portfolio Intelligence (Phase 10) — Cross-loan analytics
+
+**skipLogic™ Marketplace**
+- MarketplaceListings table (27 columns) with supporting tables
+- Browse, install, and publish rule packs
+- Cross-tenant distribution of discovery configurations
+
+**Returning Borrower Fast-Track**
+- 124 FieldKeyPolicies across 58 reusable fields
+- Welcome-back flow with profile confirmation
+- Fast-track skip logic for prefilled questions
+
+**LoanForge Rebrand**
+- Portal and Apply visual rebrand (Outfit font, new color system)
+- PoweredByFooter component with skipLogic™ branding
+- skipLogic™ trademark registered (USPTO)
+
+---
+
+## Related Documentation
+
+- [Environment Setup](../getting-started/environment-setup.md)
+

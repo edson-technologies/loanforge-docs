@@ -1,0 +1,47 @@
+---
+title: "AI Intelligence Overview"
+description: "LoanForge is an AI-native lending platform. AI is not an add-on — it is the core engine. The AI Intelligence system follows a unified pipeline architecture and a 10-phase roadmap."
+---
+
+## Overview
+LoanForge is an AI-native lending platform. AI is not an add-on — it is the core engine. The AI Intelligence system follows a unified pipeline architecture and a 10-phase roadmap.
+
+## AI Pipeline Architecture
+```
+Raw Input (any format: .docx, .pdf, .jpg, .zip, voice, text)
+    ↓
+[1] Ingestion — Azure Document Intelligence (OCR + layout)
+    ↓
+[2] AI Understanding — GPT-4o vision (semantic analysis)
+    ↓
+[3] Orchestration — Route to correct handler
+    ↓
+[4] Human Confirmation — Present results for review/override
+```
+
+## 10-Phase Roadmap Summary
+| Phase | Capability | Status |
+|-------|-----------|--------|
+| 1 | DocumentIntelligenceService | ✅ Deployed |
+| 2 | VisionAnalysisService | ✅ Deployed |
+| 3 | Template Import v2 (Vision) | ✅ Deployed |
+| 4 | Document Classification | ✅ Deployed |
+| 5 | Document Verification | ✅ Deployed |
+| 6a | Program Prediction | ✅ Deployed |
+| 6b | Dynamic Question Ordering | 🔄 In Progress |
+| 6c | Pre-Qualification Estimates | ✅ Deployed |
+| 6d | Returning Borrower Intelligence | ✅ Deployed |
+| 7 | Condition Auto-Fulfillment | ✅ Deployed |
+| 8 | AI Communication Engine | 🔄 Planned |
+| 9 | AI Underwriting Assistant | ✅ Deployed |
+| 10 | Portfolio Intelligence | ✅ Deployed |
+
+## Cross-Cutting Infrastructure
+- **AI Cost Tracking** — per-tenant API call tracking, quotas, usage dashboards
+- **Prompt Versioning** — version-controlled prompts with A/B testing
+- **Feedback Collection** — human corrections captured for prompt improvement
+- **Confidence Thresholds** — tenant-configurable auto-accept vs flag-for-review
+
+## Related Documentation
+All 12 sub-docs in this section cover individual capabilities.
+

@@ -1,0 +1,42 @@
+---
+title: "Document Templates"
+description: "Document templates define the structure and content of generated loan documents. Templates use merge fields that auto-populate from application data and support multi-page layouts with conditional ..."
+---
+
+## Overview
+Document templates define the structure and content of generated loan documents. Templates use merge fields that auto-populate from application data and support multi-page layouts with conditional sections.
+
+## Template Types
+| Type | Use Case |
+|------|----------|
+| Commitment Letter | Formal loan approval with terms |
+| Term Sheet | Summary of proposed loan terms |
+| Disclosure Package | Required borrower disclosures |
+| Draw Request Form | Construction draw request form |
+| Closing Checklist | Pre-closing requirements checklist |
+| Custom | Tenant-defined document types |
+
+## Merge Fields
+Templates support merge fields that resolve from application data:
+- `\{\{BorrowerName\}\}` — primary borrower full name
+- `\{\{LoanAmount\}\}` — formatted loan amount
+- `\{\{PropertyAddress\}\}` — subject property address
+- `\{\{InterestRate\}\}` — approved rate
+- `\{\{LTV\}\}` — loan-to-value ratio
+- `\{\{CompanyName\}\}` — tenant company name (branding)
+- `\{\{CompanyLogo\}\}` — tenant logo (branding)
+
+## Multi-Page Support
+Templates support multiple pages with:
+- Per-page orientation (portrait/landscape)
+- Per-page margins
+- Inherited or per-page headers/footers
+- Conditional pages (show/hide based on application data)
+- Page break controls
+
+## Translation
+Templates can be cloned and translated to other languages using the AI translation service (12 languages supported, including Spanish, Chinese, Vietnamese, Korean).
+
+## Related Documentation
+- [Template Builder](template-builder.md) | [Document Generation](document-generation.md)
+

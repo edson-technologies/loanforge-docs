@@ -1,0 +1,20 @@
+{
+  "title": "Loan Officer Workflows",
+  "pages": [
+    "index",
+    "dashboard",
+    "applications-list",
+    "application-detail",
+    "pipeline-management",
+    "pipeline-conditions",
+    "condition-workflows",
+    "borrower-management",
+    "scorecard",
+    "completeness",
+    "document-health",
+    "document-review",
+    "secure-uploads",
+    "dscr-calculator",
+    "portfolio-view"
+  ]
+}

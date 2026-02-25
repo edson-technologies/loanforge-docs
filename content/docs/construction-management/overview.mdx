@@ -1,0 +1,56 @@
+---
+title: "Construction Module Overview"
+description: "The construction management module provides lifecycle management for construction and renovation loans. It's accessed from within an application's detail page and covers budgets, draw requests, ins..."
+---
+
+
+## Overview
+
+The construction management module provides lifecycle management for construction and renovation loans. It's accessed from within an application's detail page and covers budgets, draw requests, inspections, milestones, permits, and change orders.
+
+---
+
+## Module Navigation
+
+From the application detail page, the construction tab provides access to seven sub-modules:
+
+| Sub-Module | Route | Purpose |
+|-----------|-------|---------|
+| [Budget](budget.md) | `/construction/budget` | Line-item cost management |
+| [Draws](draws.md) | `/construction/draws` | Draw request and disbursement |
+| [Inspections](inspections.md) | `/construction/inspections` | Progress verification |
+| [Milestones](milestones.md) | `/construction/milestones` | Phase tracking |
+| [Permits](permits.md) | `/construction/permits` | Regulatory compliance |
+| [Change Orders](change-orders.md) | `/construction/change-orders` | Scope modifications |
+| [Track Record](track-record.md) | `/construction/track-record` | Borrower experience |
+
+---
+
+## Applicable Programs
+
+| Program | Construction Module Used For |
+|---------|------------------------------|
+| Ground-Up Construction | Full construction lifecycle |
+| Fix & Flip | Renovation budget, draws, inspections |
+| Bridge (with rehab) | Renovation budget, draws |
+| Construction-to-Permanent | Full lifecycle + permanent loan transition |
+
+---
+
+## Construction Overview Page
+
+The construction overview (`/applications/[id]/construction-overview`) provides a dashboard for the specific project:
+- Budget summary (total, spent, remaining)
+- Draw history with disbursement timeline
+- Milestone completion percentage
+- Upcoming inspections
+- Active permits
+- Pending change orders
+
+---
+
+## Related Documentation
+
+- [Application Detail](../loan-officer-workflows/application-detail.md) — parent application context
+- [Rehab Budget (Borrower)](../borrower-workflows/rehab-budget.md) — borrower-side budget entry
+

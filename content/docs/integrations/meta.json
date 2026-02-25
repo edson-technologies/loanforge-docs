@@ -1,0 +1,13 @@
+{
+  "title": "Integrations",
+  "pages": [
+    "index",
+    "azure-services",
+    "azure-ad-entra",
+    "azure-communication-services",
+    "azure-document-intelligence",
+    "azure-blob-storage",
+    "azure-maps",
+    "ae-sub-branding"
+  ]
+}

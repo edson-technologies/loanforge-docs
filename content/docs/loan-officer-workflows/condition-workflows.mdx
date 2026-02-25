@@ -1,0 +1,57 @@
+---
+title: "Condition Lifecycle & Follow-Up Automation"
+description: "The complete condition lifecycle from creation through fulfillment, including automated follow-up escalation. LoanForge's condition automation reduces manual LO effort by handling reminders, escala..."
+---
+
+
+## Overview
+
+The complete condition lifecycle from creation through fulfillment, including automated follow-up escalation. LoanForge's condition automation reduces manual LO effort by handling reminders, escalation, and document matching automatically.
+
+---
+
+## Automated Follow-Up Timeline
+
+| Day | Action | Channel |
+|-----|--------|---------|
+| Day 0 | Condition created, initial request sent | Email |
+| Day 3 | First reminder: "Friendly follow-up" | Email |
+| Day 5 | Second reminder: "Documents still needed" | Email |
+| Day 7 | Escalation: LO notified of non-response | Portal alert + Email to LO |
+| Day 10 | Final reminder: "Application at risk" | Email |
+| Day 14 | Auto-stale: condition marked as stale | System |
+
+These timelines are configurable per tenant in `/admin/follow-ups`.
+
+---
+
+## Follow-Up Automation Engine
+
+The ConditionFollowUpService runs automatically:
+1. Scans for outstanding conditions past their reminder thresholds
+2. Generates email content using AI Communication Engine (Phase 8) or templates
+3. Sends via Azure Communication Services
+4. Logs each follow-up action in audit trail
+5. Escalates to LO when borrower hasn't responded after configurable threshold
+
+---
+
+## Configuration
+
+| Setting | Default | Location |
+|---------|---------|----------|
+| First reminder (days) | 3 | `/admin/follow-ups` |
+| Second reminder (days) | 5 | `/admin/follow-ups` |
+| LO escalation (days) | 7 | `/admin/follow-ups` |
+| Final warning (days) | 10 | `/admin/follow-ups` |
+| Auto-stale (days) | 14 | `/admin/follow-ups` |
+| Reminder email template | Default | `/admin/follow-ups` |
+
+---
+
+## Related Documentation
+
+- [Condition Management](pipeline-conditions.md) — condition types and lifecycle
+- [Follow-Up Rules](../admin-configuration/follow-up-rules.md) — admin configuration
+- [AI Condition Automation](../ai-intelligence/condition-automation.md) — document matching
+

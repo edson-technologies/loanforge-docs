@@ -1,0 +1,26 @@
+---
+title: "Condition Auto-Fulfillment (Phase 7)"
+description: "When borrowers upload documents, AI matches them against outstanding conditions and auto-marks matching conditions as \"Pending Review\" with confidence scores. LOs confirm instead of sorting."
+---
+
+## Overview
+When borrowers upload documents, AI matches them against outstanding conditions and auto-marks matching conditions as "Pending Review" with confidence scores. LOs confirm instead of sorting.
+
+## Automation Pipeline
+1. Document uploaded and classified (Phase 4)
+2. ConditionAutomationService queries outstanding conditions for the application
+3. AI compares document classification + content against each condition's requirements
+4. Match found with confidence → condition status set to "Pending Review"
+5. LO sees condition with AI match indicator and confidence score
+6. LO confirms (one click) or rejects the match
+
+## Follow-Up Automation
+For conditions still outstanding after configurable days:
+1. AI detects missing documents for specific conditions
+2. Drafts follow-up email content (or uses template)
+3. Schedules escalating reminders (Day 3, 5, 7, 10)
+4. Alerts LO at Day 7 for non-responsive borrowers
+
+## Related Documentation
+- [Condition Management](../loan-officer-workflows/pipeline-conditions.md) | [Follow-Up Rules](../admin-configuration/follow-up-rules.md) | [Classification](classification-verification.md)
+

@@ -1,0 +1,113 @@
+---
+title: "User Provisioning & Role Management"
+description: "User provisioning in LoanForge connects Azure Entra ID identities to tenant-scoped roles. Every user who accesses the portal or Apply app authenticates through Entra ID, but their authorization — w..."
+---
+
+
+## Overview
+
+User provisioning in LoanForge connects Azure Entra ID identities to tenant-scoped roles. Every user who accesses the portal or Apply app authenticates through Entra ID, but their authorization — what they can see and do — is determined by their entry in the TenantUsers table.
+
+LoanForge does not manage passwords or credentials directly. All identity management happens in Azure Entra ID. LoanForge manages the mapping between identities and tenant roles.
+
+---
+
+## Prerequisites
+
+- Tenant record exists and is active
+- Azure Entra ID app registration configured
+- Admin user has been bootstrapped (first user requires platform admin assistance)
+
+---
+
+## User Lifecycle
+
+### Step 1: Create User in Entra ID
+
+Before a user can access LoanForge, they must exist in Azure Entra ID. This can be done through:
+- Azure Portal → Entra ID → Users → New User
+- Entra ID admin center
+- Microsoft 365 admin center (if using M365)
+- Bulk import via CSV
+
+The critical identifier is the user's **Object ID (OID)** — a GUID that uniquely identifies them in Entra ID.
+
+### Step 2: Add User to TenantUsers
+
+In the LoanForge portal (`/admin/settings` → User Management), add the user:
+
+| Field | Description |
+|-------|-------------|
+| `UserId` | The Entra ID Object ID (GUID) |
+| `TenantId` | Auto-populated from current tenant |
+| `Role` | Admin, LoanOfficer, Processor |
+| `DisplayName` | User's display name |
+| `Email` | User's email address |
+| `IsActive` | Whether the user can access the system |
+
+### Step 3: Assign Role
+
+LoanForge supports four tenant-level roles:
+
+| Role | Portal Access | Apply Access | Capabilities |
+|------|--------------|--------------|-------------|
+| **Admin** | Full | N/A | All LO capabilities + user management, configuration, reporting |
+| **LoanOfficer** | Standard | N/A | Application review, condition management, borrower communication |
+| **Processor** | Limited | N/A | Document processing, condition tracking, data entry |
+| **Borrower** | N/A | Full | Application submission, document upload, status tracking, e-signature |
+
+### Step 4: User First Login
+
+When the user first accesses the portal:
+1. MSAL redirects to Entra ID login
+2. User authenticates (password, MFA, SSO — whatever Entra policy requires)
+3. JWT token returned with `oid` claim
+4. API validates: TenantUsers entry exists for this OID + resolved TenantId
+5. User sees portal with role-appropriate navigation and data
+
+---
+
+## Deactivating Users
+
+To revoke access, set `IsActive = false` on the TenantUsers record. The user's Entra ID account remains intact (they may use it for other systems), but they can no longer access this LoanForge tenant.
+
+For immediate revocation, also disable the user in Entra ID to prevent token refresh.
+
+---
+
+## Platform Users (Super-Admin)
+
+Platform users exist in the `PlatformUsers` table, separate from tenant users. They operate above the tenant layer and have access to cross-tenant operations. Platform routes bypass TenantResolutionMiddleware entirely — security relies on `[PlatformAuthorize]` attribute checks.
+
+See [Platform User Management](../platform-operations/platform-users.md) for details.
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description | Auth |
+|--------|----------|-------------|------|
+| `GET` | `/api/users` | List tenant users | Admin |
+| `POST` | `/api/users` | Create tenant user | Admin |
+| `PUT` | `/api/users/\{id\}` | Update user role/status | Admin |
+| `DELETE` | `/api/users/\{id\}` | Deactivate user | Admin |
+
+---
+
+## Troubleshooting
+
+| Issue | Cause | Resolution |
+|-------|-------|------------|
+| User gets 403 after login | No TenantUsers record | Add user with correct Entra OID |
+| Wrong OID in TenantUsers | Used `sub` claim instead of `oid` | Extract `oid` using full URI claim, not ClaimTypes.NameIdentifier |
+| User sees wrong tenant data | Multi-tenant user with wrong domain | Verify user is accessing the correct portal domain |
+| Role not applying | Stale JWT token | User should sign out and sign back in |
+
+---
+
+## Related Documentation
+
+- [Tenant Setup](tenant-setup.md) — prerequisite for user provisioning
+- [Authentication Architecture](../security-compliance/authentication.md) — JWT/MSAL details
+- [RBAC](../security-compliance/authorization-rbac.md) — full permission matrix
+

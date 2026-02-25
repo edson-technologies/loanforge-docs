@@ -1,0 +1,24 @@
+---
+title: "Program Prediction — skipLogic™ AI (Phase 6a)"
+description: "After just 3-4 discovery answers, AI predicts which loan programs the borrower will qualify for with real-time confidence scores. This gives borrowers early visibility and reduces discovery abandon..."
+---
+
+## Overview
+After just 3-4 discovery answers, AI predicts which loan programs the borrower will qualify for with real-time confidence scores. This gives borrowers early visibility and reduces discovery abandonment.
+
+## How It Works
+1. Borrower answers first 3-4 questions (property type, loan purpose, experience, rough numbers)
+2. API aggregates answers and queries ProgramPredictionService
+3. AI model evaluates partial profile against all program thresholds
+4. Returns: `[\{ program, confidence, likelyQualifies, keyFactors \}]`
+5. Frontend displays prediction cards alongside discovery questions
+
+## Prediction Display
+- Programs with &gt;80% confidence: shown as "Likely Qualifying"
+- Programs with 50-80%: shown as "Possible" with key missing factors
+- Programs with &lt;50%: hidden until more data available
+- Confidence updates in real-time as borrower answers more questions
+
+## Related Documentation
+- [Pre-Qualification](pre-qualification.md) | [skipLogic™ Overview](../skiplogic-engine/overview.md) | [Thresholds](../skiplogic-engine/thresholds.md)
+

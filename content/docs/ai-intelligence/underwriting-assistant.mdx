@@ -1,0 +1,36 @@
+---
+title: "AI Underwriting Assistant (Phase 9)"
+description: "The AI underwriting assistant analyzes the full loan package — flagging risks, suggesting comparable deals, pre-populating the underwriting narrative, and identifying needed conditions. Reduces und..."
+---
+
+## Overview
+The AI underwriting assistant analyzes the full loan package — flagging risks, suggesting comparable deals, pre-populating the underwriting narrative, and identifying needed conditions. Reduces underwriting time and improves consistency.
+
+## Analysis Components
+| Component | Description |
+|-----------|-------------|
+| Risk Flags | AI-identified risk factors (high LTV, low experience, income concerns) |
+| Comparable Deals | Similar funded loans from the portfolio for context |
+| Underwriting Narrative | Pre-drafted narrative summarizing deal strengths/weaknesses |
+| Missing Conditions | Conditions AI believes should be added |
+| Deal Quality Score | Composite risk score |
+
+## Underwriting Memo Generation
+The MemoAggregationService collects data from:
+- Application details (borrower, property, loan terms)
+- Discovery responses
+- Document verification results
+- Condition fulfillment status
+- Track record data
+
+AI generates a structured underwriting memo with:
+- Executive summary
+- Borrower analysis
+- Property analysis
+- Risk assessment
+- Recommended conditions
+- Approval/denial recommendation with rationale
+
+## Related Documentation
+- [Scorecard](../loan-officer-workflows/scorecard.md) | [Completeness](../loan-officer-workflows/completeness.md) | [Condition Management](../loan-officer-workflows/pipeline-conditions.md)
+

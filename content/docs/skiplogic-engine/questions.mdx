@@ -1,0 +1,43 @@
+---
+title: "Question Management"
+description: "Discovery questions are the building blocks of the skipLogic™ engine. Currently 169 questions across the platform, each with field types, validation rules, help text, and display ordering."
+---
+
+## Overview
+Discovery questions are the building blocks of the skipLogic™ engine. Currently 169 questions across the platform, each with field types, validation rules, help text, and display ordering.
+
+## Question Properties
+| Property | Description |
+|----------|-------------|
+| FieldKey | Unique identifier (e.g., `property_type`, `loan_amount`) |
+| DisplayText | Question text shown to borrower |
+| FieldType | Input type (select, number, text, date, currency, address) |
+| Options | Available choices (for select/multi-select) |
+| Validation | Min/max, required, regex patterns |
+| HelpText | Tooltip or expandable help content |
+| DisplayOrder | Position in the question sequence |
+| NeedId | Which Need group this question belongs to |
+| ProgramScope | Which programs this question applies to |
+
+## Question Types
+| Type | Use Case | Example |
+|------|----------|---------|
+| Single Select | Choose one option | "Property type?" |
+| Multi Select | Choose multiple | "Which programs interest you?" |
+| Number | Numeric input | "How many units?" |
+| Currency | Dollar amount | "Desired loan amount?" |
+| Text | Free-form text | "Property address" |
+| Date | Date picker | "Expected closing date" |
+| Address | Azure Maps autocomplete | "Subject property address" |
+
+## Adding Questions
+1. Navigate to `/ildp/questions`
+2. Click "Add Question"
+3. Fill in FieldKey, DisplayText, FieldType, and validation
+4. Assign to a Need group
+5. Set display order
+6. Configure routing rules (if conditional)
+
+## Related Documentation
+- [Routing Rules](routing.md) | [Field Key Policies](field-key-policies.md)
+

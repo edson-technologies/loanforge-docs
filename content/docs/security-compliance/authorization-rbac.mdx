@@ -1,0 +1,49 @@
+---
+title: "Role-Based Access Control (RBAC)"
+description: "LoanForge RBAC operates at two levels: tenant roles enforced via `[Authorize(Roles)]` and platform roles enforced via `[PlatformAuthorize]`."
+---
+
+## Overview
+LoanForge RBAC operates at two levels: tenant roles enforced via `[Authorize(Roles)]` and platform roles enforced via `[PlatformAuthorize]`.
+
+## Tenant Roles
+| Role | Description | Access Scope |
+|------|-------------|-------------|
+| Admin | Full tenant administration | All tenant data and configuration |
+| LoanOfficer | Loan processing and management | Assigned applications + team view |
+| Processor | Document and condition processing | Assigned processing tasks |
+| Borrower | Application and document management | Own applications only |
+
+## Platform Roles
+| Role | Description | Access Scope |
+|------|-------------|-------------|
+| SuperAdmin | Full platform control | All tenants, all operations |
+| Support | Tenant support operations | Read access to tenant data |
+| Finance | Billing and subscription management | Billing data across tenants |
+
+## Authorization Patterns
+```csharp
+// Tenant-scoped endpoint — standard role check
+[Authorize(Roles = "Admin,LoanOfficer")]
+public async Task<IActionResult> GetApplications()
+
+// Platform endpoint — bypasses tenant middleware
+[PlatformAuthorize(Roles = "SuperAdmin,Support")]
+public async Task<IActionResult> GetAllTenants()
+```
+
+## Permission Matrix
+| Operation | Admin | LO | Processor | Borrower |
+|-----------|-------|----|-----------|----------|
+| View applications | All | Assigned | Assigned | Own |
+| Edit applications | ✅ | ✅ | Limited | ❌ |
+| Manage conditions | ✅ | ✅ | ✅ | ❌ |
+| Generate documents | ✅ | ✅ | ✅ | ❌ |
+| Configure programs | ✅ | ❌ | ❌ | ❌ |
+| Manage users | ✅ | ❌ | ❌ | ❌ |
+| View reports | ✅ | Limited | ❌ | ❌ |
+| Upload documents | ✅ | ✅ | ✅ | ✅ |
+
+## Related Documentation
+- [Authentication](authentication.md) | [Platform RBAC](platform-rbac.md) | [User Management](../admin-configuration/user-management.md)
+

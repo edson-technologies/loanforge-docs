@@ -1,0 +1,40 @@
+---
+title: "Account Creation & Authentication"
+description: "Account creation bridges the unauthenticated discovery phase and the authenticated application phase. LoanForge uses Azure Entra ID for identity management, with MSAL handling the authentication fl..."
+---
+
+
+## Overview
+
+Account creation bridges the unauthenticated discovery phase and the authenticated application phase. LoanForge uses Azure Entra ID for identity management, with MSAL handling the authentication flow in the Next.js App Router.
+
+---
+
+## Authentication Flow
+
+1. Borrower clicks "Apply" on a qualifying program
+2. MSAL initiates auth redirect to Entra ID
+3. Borrower signs up (new) or signs in (existing)
+4. Entra ID redirects to `/auth/callback` with authorization code
+5. MSAL acquires tokens (access + ID)
+6. Application validates token, extracts `oid` claim
+7. Borrower redirected to `/borrower-info` to continue application
+
+---
+
+## Technical Implementation
+
+The Apply app uses custom MSAL integration to handle Next.js App Router SSR challenges:
+- Custom `useMsalAuth()` hook (not direct `@azure/msal-react` imports which cause SSR issues)
+- Client-side `useEffect` initialization to avoid SSR stub instance problems
+- Token acquisition via `acquireTokenSilent` with fallback to `acquireTokenRedirect`
+
+---
+
+## Related Documentation
+
+- [Discovery Results](discovery-results.md) — preceding step
+- [Borrower Information](borrower-information.md) — next step after account creation
+- [Authentication Architecture](../security-compliance/authentication.md) — technical auth details
+- [Entra ID Integration](../integrations/azure-ad-entra.md) — configuration guide
+

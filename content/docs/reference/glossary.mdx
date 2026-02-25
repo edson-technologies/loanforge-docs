@@ -1,0 +1,58 @@
+---
+title: "LoanForge Glossary"
+description: "LoanForge Glossary — LoanForge Documentation"
+---
+
+
+## Lending Terms
+
+| Term | Definition |
+|------|-----------|
+| **LTV** | Loan-to-Value ratio — loan amount divided by property value, expressed as a percentage |
+| **DSCR** | Debt-Service Coverage Ratio — property's net operating income divided by annual debt payments |
+| **Bridge Loan** | Short-term financing used to "bridge" the gap between acquiring a property and securing permanent financing |
+| **Fix & Flip** | Loan for purchasing a property, renovating it, and selling it for profit |
+| **Ground-Up Construction** | Loan for building a new structure from vacant land |
+| **Construction-to-Permanent** | Loan that converts from a construction loan to a permanent mortgage upon project completion |
+| **Cash-Out Refinance** | Replacing an existing mortgage with a new, larger one to extract equity |
+| **Draw Request** | Request to disburse a portion of a construction loan, typically after inspection |
+| **Condition** | A requirement that must be fulfilled before loan closing (e.g., "provide 2 months bank statements") |
+| **Underwriting** | The process of evaluating a loan application's risk and determining approval/denial |
+| **Origination Fee** | Fee charged by the lender for processing a new loan, typically expressed as "points" (percentage of loan amount) |
+| **Pre-Qualification** | Preliminary assessment of borrower eligibility before full underwriting |
+
+## Platform Terms
+
+| Term | Definition |
+|------|-----------|
+| **Tenant** | A lending organization using LoanForge (e.g., Forward Motion Lending, Edson Group) |
+| **skipLogic™** | LoanForge's proprietary discovery engine that intelligently routes borrowers through loan qualification questions |
+| **Rule Pack** | A packaged export of skipLogic™ configuration (questions, routing, rates, thresholds) for marketplace distribution |
+| **Field Key Policy** | Definition of which discovery fields can be reused for returning borrowers and for how long |
+| **Phase 1** | Unauthenticated discovery — program matching without PII |
+| **Phase 2** | Authenticated application — PII collection, document upload, underwriting |
+| **Portal** | The admin/LO-facing web application |
+| **Apply** | The borrower-facing web application |
+| **Account Executive (AE)** | Individual loan officer with sub-branded apply portal |
+| **Marketplace** | The skipLogic™ rule pack exchange |
+
+## Technical Terms
+
+| Term | Definition |
+|------|-----------|
+| **TenantId** | Unique identifier for a tenant, used for data isolation in the shared database |
+| **BaseController** | C# controller base class that provides tenant context (TenantId, CurrentUserId) |
+| **ITenantAccessor** | Interface providing request-scoped tenant context |
+| **PlatformAuthorize** | Custom attribute for platform-level endpoint security |
+| **TenantResolutionMiddleware** | Middleware that resolves TenantId from the request's Host header |
+| **CalVer** | Calendar Versioning format used by LoanForge: YYYY.M.patch (e.g., 2026.2.013) |
+| **QuestPDF** | .NET library used for PDF document generation (not browser-based) |
+| **MSAL** | Microsoft Authentication Library — handles token acquisition in frontend apps |
+
+---
+
+## Related Documentation
+
+- [Security Architecture](../security-compliance/security-model.md)
+- [skipLogic™ Engine Overview](../skiplogic-engine/overview.md)
+

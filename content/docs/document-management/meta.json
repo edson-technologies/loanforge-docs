@@ -1,0 +1,13 @@
+{
+  "title": "Document Management",
+  "pages": [
+    "index",
+    "overview",
+    "document-templates",
+    "template-builder",
+    "document-generation",
+    "document-classification",
+    "document-verification",
+    "admin-documents"
+  ]
+}

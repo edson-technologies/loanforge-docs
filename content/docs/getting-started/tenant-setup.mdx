@@ -1,0 +1,132 @@
+---
+title: "Tenant Setup & Configuration"
+description: "Every lending company on LoanForge operates as a tenant — a fully isolated environment with its own branding, users, loan programs, and data. Tenant setup is the first step after platform onboa..."
+---
+
+
+## Overview
+
+Every lending company on LoanForge operates as a **tenant** — a fully isolated environment with its own branding, users, loan programs, and data. Tenant setup is the first step after platform onboarding and establishes the foundation for all subsequent operations.
+
+LoanForge uses a shared-database architecture with strict TenantId isolation. This means all tenants share infrastructure for cost efficiency while maintaining complete data separation enforced at the middleware, controller, and query levels.
+
+---
+
+## Prerequisites
+
+- Platform admin (Edson Technologies) has created the tenant record in the Tenants table
+- DNS records configured for the tenant's desired domains
+- Azure Entra ID app registration configured for the tenant
+- SSL certificates provisioned (handled automatically by Azure)
+
+---
+
+## Step-by-Step Workflow
+
+### Step 1: Tenant Record Creation (Platform Admin)
+
+The platform team creates the initial tenant record through the Platform Operations interface (`/admin/owner/tenants`) or directly in the database. Key fields:
+
+| Field | Description | Example |
+|-------|-------------|---------|
+| `TenantName` | Display name of the lending company | Forward Motion Lending |
+| `Subdomain` | URL subdomain identifier | fml |
+| `CustomDomain` | Primary custom domain | forwardmotionlending.com |
+| `IsActive` | Whether the tenant is live | true |
+| `PlanTier` | Subscription tier (Starter/Professional/Enterprise) | Professional |
+| `ContactEmail` | Primary admin contact | admin@forwardmotionlending.com |
+
+### Step 2: Domain Configuration
+
+Each tenant requires at minimum two domains:
+
+| Domain Purpose | Pattern | Example |
+|---------------|---------|---------|
+| **Portal** (Admin/LO) | `portal.\{domain\}` | portal.forwardmotionlending.com |
+| **Apply** (Borrower) | `apply.\{domain\}` | apply.forwardmotionlending.com |
+| **API** (Backend) | Shared platform API | api.edsontechnologies.com |
+
+DNS records should be CNAME entries pointing to the Azure Static Web Apps endpoints. The TenantResolutionMiddleware resolves incoming requests to the correct tenant based on the `Origin` or `Referer` header domain.
+
+### Step 3: Branding Configuration
+
+Navigate to `/admin/tenant` in the portal to configure:
+
+- **Company Logo** — displayed in the portal sidebar, Apply app header, and generated documents
+- **Primary Color** — accent color used across the borrower-facing Apply app
+- **Company Name** — used in email communications, document headers, and footer branding
+- **Contact Information** — support email, phone number displayed to borrowers
+
+### Step 4: Entra ID Integration
+
+Authentication is handled through Azure Entra ID. Each tenant's users authenticate against the shared Entra ID tenant but are scoped to their lending company through the TenantUsers table.
+
+The mapping works as follows:
+1. User authenticates via MSAL → receives JWT with `oid` (Object ID) claim
+2. API extracts `oid` from the token (using full URI: `http://schemas.microsoft.com/identity/claims/objectidentifier`)
+3. TenantUsers table lookup: `WHERE UserId = @oid AND TenantId = @resolvedTenantId`
+4. If match found, user has access; if not, 403 Forbidden
+
+### Step 5: Initial Program Configuration
+
+After tenant setup, configure at least one loan program through the skipLogic™ engine (`/ildp/` routes):
+1. Set up discovery questions for the program
+2. Configure routing rules for conditional logic
+3. Define eligibility thresholds
+4. Set rate/pricing tables
+5. Define document needs lists
+
+---
+
+## Configuration Options
+
+| Setting | Location | Description |
+|---------|----------|-------------|
+| Tenant Name | `/admin/tenant` | Company display name |
+| Logo | `/admin/tenant` | Company logo (PNG/SVG) |
+| Primary Color | `/admin/tenant` | Brand accent color (hex) |
+| Custom Domain | Platform admin | Tenant-specific domains |
+| Plan Tier | Platform admin | Starter / Professional / Enterprise |
+| Feature Flags | Platform admin | Enable/disable specific features per tenant |
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| `GET` | `/api/tenants/current` | Get current tenant info based on domain resolution | Yes |
+| `PUT` | `/api/tenants/current` | Update tenant branding/settings | Yes (Admin) |
+| `GET` | `/api/tenants/current/branding` | Get branding payload (logo, colors, name) | No (public) |
+
+---
+
+## Roles & Permissions
+
+| Role | Access Level |
+|------|-------------|
+| Platform Admin | Create/manage tenant records, assign plans, configure domains |
+| Tenant Admin | Configure branding, manage users, set up programs |
+| Loan Officer | No access to tenant configuration |
+| Borrower | No access to tenant configuration |
+
+---
+
+## Troubleshooting
+
+| Issue | Cause | Resolution |
+|-------|-------|------------|
+| "Tenant not found" error | Domain not mapped in Tenants table | Verify TenantDomains or CustomDomain matches the request origin |
+| Users can't log in | TenantUsers record missing | Create TenantUsers entry linking the Entra OID to the TenantId |
+| Branding not showing | Cache or incorrect domain | Clear browser cache; verify branding API returns correct data |
+| 500 on `/api/tenants/current` | Tenant resolution middleware failing | Check API logs; verify domain mapping in database |
+
+---
+
+## Related Documentation
+
+- [User Provisioning](user-provisioning.md) — next step after tenant setup
+- [White-Label Branding](branding-customization.md) — detailed branding guide
+- [Environment Setup](environment-setup.md) — Azure deployment configuration
+- [Security Architecture](../security-compliance/security-model.md) — tenant isolation details
+

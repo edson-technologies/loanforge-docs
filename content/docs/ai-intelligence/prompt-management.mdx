@@ -1,0 +1,37 @@
+---
+title: "Prompt Versioning & A/B Testing"
+description: "System prompts are version-controlled in the database. Each prompt has a task type, version, active flag, and accuracy score. Supports rollback and A/B testing."
+---
+
+## Overview
+System prompts are version-controlled in the database. Each prompt has a task type, version, active flag, and accuracy score. Supports rollback and A/B testing.
+
+## AIPrompts Table
+| Field | Description |
+|-------|-------------|
+| Id | Unique prompt ID |
+| TaskType | Classification, Verification, TemplateImport, Underwriting, etc. |
+| Version | Semantic version (1.0, 1.1, 2.0) |
+| PromptText | The full system prompt |
+| IsActive | Whether this version is in production |
+| AccuracyScore | Measured accuracy (from feedback data) |
+| CreatedAt | When this version was created |
+| Notes | Change description |
+
+## A/B Testing
+1. Create new prompt version (e.g., v2.0 for document classification)
+2. Set traffic split (e.g., 50% v1.3, 50% v2.0)
+3. Both versions run in parallel with results logged
+4. After sufficient sample size, compare accuracy scores
+5. Promote winner, archive loser
+
+## Prompt as IP
+System prompts encode LoanForge's domain knowledge:
+- Lending terminology and document taxonomy
+- Compliance rules and verification criteria
+- Classification heuristics learned from corrections
+- These prompts are as valuable as source code
+
+## Related Documentation
+- [AI Overview](overview.md) | [Feedback Collection](feedback-collection.md) | [Vision Analysis](vision-analysis.md)
+

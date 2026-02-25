@@ -1,0 +1,25 @@
+---
+title: "Document Intelligence Service (Phase 1)"
+description: "The ingestion layer: any file → page images + OCR layout. Wraps the Azure Document Intelligence SDK to normalize all input formats into processable content."
+---
+
+## Overview
+The ingestion layer: any file → page images + OCR layout. Wraps the Azure Document Intelligence SDK to normalize all input formats into processable content.
+
+## Capabilities
+- PDF → page images + text layout
+- Word documents → rendered pages
+- Scanned documents → OCR text extraction
+- Photos → image processing + OCR
+- Multi-page handling with page-level output
+
+## Configuration
+| Setting | Description |
+|---------|-------------|
+| `DocumentIntelligence__Endpoint` | Azure DI endpoint URL |
+| `DocumentIntelligence__ApiKey` | API key |
+| Model Selection | prebuilt-read (default), prebuilt-layout, custom models |
+
+## Related Documentation
+- [Vision Analysis](vision-analysis.md) | [Azure Document Intelligence](../integrations/azure-document-intelligence.md)
+

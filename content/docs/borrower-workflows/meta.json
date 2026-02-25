@@ -1,0 +1,19 @@
+{
+  "title": "Borrower Workflows",
+  "pages": [
+    "index",
+    "discovery-flow",
+    "discovery-results",
+    "returning-borrower",
+    "borrower-information",
+    "property-details",
+    "rehab-budget",
+    "track-record",
+    "application-review",
+    "account-creation",
+    "document-upload",
+    "e-signature",
+    "borrower-portal",
+    "application-complete"
+  ]
+}

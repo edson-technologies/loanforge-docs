@@ -1,0 +1,26 @@
+---
+title: "Document Classification & Verification (Phases 4-5)"
+description: "Phases 4-5 deliver \"dump and sort\": borrowers upload documents, AI identifies every file and validates it. See the dedicated doc management docs for full details:"
+---
+
+## Overview
+Phases 4-5 deliver "dump and sort": borrowers upload documents, AI identifies every file and validates it. See the dedicated doc management docs for full details:
+- [Document Classification](../document-management/document-classification.md)
+- [Document Verification](../document-management/document-verification.md)
+
+This page covers the AI-specific configuration and tuning.
+
+## Tuning Classification Accuracy
+1. Review AIFeedback table for common misclassifications
+2. Update system prompt with specific examples of problem document types
+3. A/B test new prompt version vs current
+4. Deploy winning prompt, archive old version
+
+## Tuning Verification Rules
+- Adjust date range requirements per document type
+- Update name matching tolerance (handle abbreviations, middle names)
+- Configure amount tolerance ranges (allow small discrepancies)
+
+## Related Documentation
+- [Confidence Thresholds](confidence-thresholds.md) | [Feedback Collection](feedback-collection.md) | [Prompt Management](prompt-management.md)
+

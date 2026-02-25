@@ -1,0 +1,47 @@
+---
+title: "Secure Upload Links"
+description: "LOs can generate secure, token-based upload links to send to borrowers (or third parties) for targeted document collection. Each link is scoped, time-limited, and server-proxied — no SAS tokens or ..."
+---
+
+
+## Overview
+
+LOs can generate secure, token-based upload links to send to borrowers (or third parties) for targeted document collection. Each link is scoped, time-limited, and server-proxied — no SAS tokens or storage credentials are exposed.
+
+---
+
+## Creating an Upload Request
+
+1. Navigate to `/secure-uploads` or use the "Request Documents" button on an application
+2. Fill out the request form:
+   - **Recipient email** — who receives the link
+   - **Description** — what documents are needed
+   - **Document type** — expected classification
+   - **Expiry** — link expiration (default: 7 days)
+   - **Linked application** (optional) — auto-associates uploaded files
+
+3. Click "Send Request"
+4. API generates a GUID token and creates a `SecureUploadRequest` record
+5. Email sent to recipient via Azure Communication Services with branded upload link
+
+---
+
+## Security Model
+
+| Element | Protection |
+|---------|-----------|
+| Upload token | Cryptographically random GUID |
+| Expiry | Configurable, enforced server-side |
+| Upload proxy | Server-proxied (no direct Blob access) |
+| File validation | Type and size checked server-side |
+| IP logging | Uploader IP recorded |
+| File hashing | SHA-256 hash for integrity |
+| Tenant isolation | Files stored in tenant-prefixed paths |
+
+---
+
+## Related Documentation
+
+- [Document Upload](../borrower-workflows/document-upload.md) — borrower-side upload experience
+- [Blob Storage Architecture](../integrations/azure-blob-storage.md) — storage structure
+

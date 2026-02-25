@@ -1,0 +1,121 @@
+---
+title: "Your First Loan — End-to-End Walkthrough"
+description: "This walkthrough follows a single DSCR loan from initial borrower discovery through processing, demonstrating every major LoanForge system in action. Each step links to detailed documentation for d..."
+---
+
+
+## Overview
+
+This walkthrough follows a single DSCR loan from initial borrower discovery through processing, demonstrating every major LoanForge system in action. Each step links to detailed documentation for deeper reference.
+
+---
+
+## The Scenario
+
+**Borrower:** Jane Smith, experienced real estate investor  
+**Property:** 4-unit multifamily in Dallas, TX  
+**Loan Type:** DSCR (Debt Service Coverage Ratio)  
+**Loan Amount:** $500,000  
+**Property Value:** $650,000  
+
+---
+
+## Phase 1: Discovery (Unauthenticated)
+
+### What the Borrower Sees
+
+1. **Landing Page** — Jane visits `apply.yourcompany.com` and clicks "Get Started"
+2. **skipLogic™ Discovery** — The engine asks intelligent questions that adapt based on her answers:
+   - "What type of property?" → Investment Property
+   - "How many units?" → 2-4 Units
+   - "What's your experience level?" → 10+ properties
+   - Questions about the property location, estimated value, desired loan amount
+   - skipLogic™ skips irrelevant questions (no construction questions for a DSCR loan)
+3. **Results Page** — Jane sees qualifying programs with preliminary rate estimates:
+   - ✅ DSCR — Rate: 7.25-8.50%, Max LTV: 75%, Est. Payment: $3,400/mo
+   - ✅ Cash-Out Refinance — Rate: 7.50-8.75% (if she owns the property already)
+
+→ **Detailed:** [Discovery Flow](../borrower-workflows/discovery-flow.md) | [Results](../borrower-workflows/discovery-results.md)
+
+### What the LO Sees
+
+Nothing yet — Phase 1 is completely unauthenticated. No PII collected, no data stored against a user identity.
+
+---
+
+## Phase 2: Application (Authenticated)
+
+### What the Borrower Sees
+
+4. **Account Creation** — Jane clicks "Apply" on the DSCR program and creates an account via Entra ID
+5. **Borrower Information** — Personal details, entity information, contact info (all encrypted)
+6. **Property Details** — Address (with Azure Maps autocomplete), unit count, condition, rental income
+7. **Track Record** — Past investment properties with purchase/sale details
+8. **Review & Submit** — Complete application summary, consent acknowledgment, submit button
+9. **Confirmation** — "Application submitted" with link to borrower portal
+
+→ **Detailed:** [Borrower Info](../borrower-workflows/borrower-information.md) | [Property Details](../borrower-workflows/property-details.md) | [Review](../borrower-workflows/application-review.md)
+
+### What the LO Sees
+
+10. **Dashboard Alert** — New application appears on the LO dashboard
+11. **Application Detail** — Full application with all borrower-provided data, auto-generated conditions
+12. **Pipeline Board** — Application appears in "New" status column
+
+→ **Detailed:** [LO Dashboard](../loan-officer-workflows/dashboard.md) | [Application Detail](../loan-officer-workflows/application-detail.md)
+
+---
+
+## Phase 3: Processing
+
+### Condition Management
+
+13. **Review Conditions** — LO reviews auto-generated conditions (bank statements, tax returns, insurance, appraisal)
+14. **Send Document Requests** — LO sends secure upload links to Jane via email (Azure Communication Services)
+15. **Borrower Uploads** — Jane uploads documents through secure links or her borrower portal
+16. **AI Classification** — Documents are automatically classified (bank statement, tax return, etc.) with confidence scores
+17. **AI Verification** — Documents are checked for validity (dates, names, amounts, freshness)
+18. **Condition Fulfillment** — AI matches uploaded docs to conditions, marks "Pending Review"
+19. **LO Confirms** — LO reviews AI matches, confirms fulfillment
+
+→ **Detailed:** [Conditions](../loan-officer-workflows/pipeline-conditions.md) | [Document Upload](../borrower-workflows/document-upload.md) | [AI Classification](../ai-intelligence/classification-verification.md)
+
+### Underwriting
+
+20. **Completeness Check** — Verify all required docs and data points are present
+21. **Document Health** — Confirm no expired or stale documents
+22. **Scorecard** — Review deal quality scoring and risk indicators
+23. **AI Underwriting Memo** — AI generates underwriting narrative with risk flags and comparable deals
+24. **Status Update** — Move application to "Approved" / "Conditional Approval" / "Denied"
+
+→ **Detailed:** [Completeness](../loan-officer-workflows/completeness.md) | [Scorecard](../loan-officer-workflows/scorecard.md) | [AI Underwriting](../ai-intelligence/underwriting-assistant.md)
+
+---
+
+## Phase 4: Closing
+
+25. **Generate Documents** — Commitment letter, term sheet, disclosure packages generated via QuestPDF templates
+26. **E-Signature** — Signature requests sent to Jane; she signs electronically
+27. **Final Status** — Application moved to "Funded" in pipeline
+
+→ **Detailed:** [Document Generation](../document-management/document-generation.md) | [E-Signature](../borrower-workflows/e-signature.md)
+
+---
+
+## Key Takeaways
+
+| Principle | How It Works |
+|-----------|-------------|
+| **2-Phase Security** | PII never collected without authentication |
+| **AI-First** | Classification, verification, condition matching, and underwriting all AI-assisted |
+| **Tenant Isolation** | All data scoped to tenant; LOs only see their company's applications |
+| **Audit Trail** | Every action logged in TenantAuditLog |
+
+---
+
+## Related Documentation
+
+- [skipLogic™ Engine Overview](../skiplogic-engine/overview.md)
+- [Security Architecture](../security-compliance/security-model.md)
+- [AI Intelligence Overview](../ai-intelligence/overview.md)
+

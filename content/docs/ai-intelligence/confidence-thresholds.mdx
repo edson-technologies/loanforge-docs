@@ -1,0 +1,24 @@
+---
+title: "Confidence Threshold Configuration"
+description: "Tenant-level configuration for when AI decisions are auto-accepted vs flagged for human review. This is the control knob that enterprise compliance teams need."
+---
+
+## Overview
+Tenant-level configuration for when AI decisions are auto-accepted vs flagged for human review. This is the control knob that enterprise compliance teams need.
+
+## Default Thresholds
+| AI Decision | Auto-Accept | Flag for Review | Manual Required |
+|------------|-------------|-----------------|-----------------|
+| Document Classification | ≥ 95% | 80-94% | < 80% |
+| Document Verification | ≥ 90% | 70-89% | < 70% |
+| Condition Matching | ≥ 95% | 80-94% | < 80% |
+| Program Prediction | ≥ 85% | 60-84% | < 60% |
+
+## Tenant Customization
+- **Conservative lenders:** raise all thresholds (e.g., auto-accept at 98%+)
+- **Speed-focused lenders:** lower thresholds (e.g., auto-accept at 80%+)
+- **Per-decision-type:** different thresholds for classification vs verification
+
+## Related Documentation
+- [AI Overview](overview.md) | [Feedback Collection](feedback-collection.md)
+

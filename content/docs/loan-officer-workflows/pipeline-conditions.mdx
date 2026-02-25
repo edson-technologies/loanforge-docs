@@ -1,0 +1,63 @@
+---
+title: "Condition Management"
+description: "Conditions are requirements that must be fulfilled before a loan can close. They include document submissions, verifications, approvals, and compliance items. LoanForge automates condition generati..."
+---
+
+
+## Overview
+
+Conditions are requirements that must be fulfilled before a loan can close. They include document submissions, verifications, approvals, and compliance items. LoanForge automates condition generation, tracking, and AI-assisted fulfillment.
+
+---
+
+## Condition Types
+
+| Type | Example | Fulfillment |
+|------|---------|------------|
+| **Document** | "Provide 2 months bank statements" | Borrower uploads document |
+| **Verification** | "Verify employment" | LO confirms via phone/letter |
+| **Approval** | "Appraisal satisfactory" | Third-party report reviewed |
+| **Compliance** | "Flood zone determination" | Automated check |
+| **Internal** | "Review underwriting narrative" | LO/processor action |
+
+---
+
+## Condition Lifecycle
+
+1. **Created** — auto-generated from program requirements or manually by LO
+2. **Outstanding** — waiting for borrower/third-party action
+3. **Submitted** — borrower uploaded document or provided information
+4. **In Review** — LO/processor reviewing submitted fulfillment
+5. **Fulfilled** — condition met and verified
+6. **Waived** — condition waived by authorized user (with audit trail)
+
+---
+
+## AI Condition Automation (Phase 7)
+
+When borrowers upload documents:
+1. AI classifies the document type
+2. AI matches document against outstanding conditions
+3. Matching conditions auto-marked "Pending Review" with confidence score
+4. LO confirms or rejects the match
+
+High-confidence matches (above tenant threshold) can be auto-fulfilled without LO review.
+
+---
+
+## Auto-Generated Conditions
+
+When an application is submitted, conditions are auto-generated based on:
+- Program requirements (each program has a standard condition set)
+- Borrower profile (entity type triggers entity doc conditions)
+- Property type (multifamily triggers rent roll conditions)
+- Loan amount (jumbo loans trigger additional conditions)
+
+---
+
+## Related Documentation
+
+- [Condition Lifecycle & Follow-Up](condition-workflows.md) — automation and escalation
+- [Application Detail](application-detail.md) — conditions within application context
+- [AI Condition Automation](../ai-intelligence/condition-automation.md) — AI matching details
+

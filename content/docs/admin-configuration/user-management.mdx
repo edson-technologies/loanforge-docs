@@ -1,0 +1,40 @@
+---
+title: "User Management"
+description: "User management covers the full lifecycle of tenant users — inviting new users, assigning roles, managing permissions, deactivating accounts, and reviewing activity audit logs."
+---
+
+## Overview
+User management covers the full lifecycle of tenant users — inviting new users, assigning roles, managing permissions, deactivating accounts, and reviewing activity audit logs.
+
+## User Operations
+
+### Add User
+1. Get user's Entra ID Object ID (from Azure portal or M365 admin)
+2. Navigate to user management in `/admin/settings`
+3. Click "Add User"
+4. Enter OID, display name, email, and select role
+5. User can now log in through their Entra ID credentials
+
+### Edit User
+- Change role (Admin, LoanOfficer, Processor)
+- Update display name and email
+- Toggle active status
+
+### Deactivate User
+- Set `IsActive = false` — revokes LoanForge access
+- Entra ID account remains intact for other systems
+- For immediate revocation, also disable in Entra ID
+
+## Role Matrix
+| Capability | Admin | LoanOfficer | Processor |
+|-----------|-------|-------------|-----------|
+| View all applications | ✅ | Assigned only | Assigned only |
+| Manage conditions | ✅ | ✅ | ✅ |
+| Configure programs | ✅ | ❌ | ❌ |
+| Manage users | ✅ | ❌ | ❌ |
+| View reports | ✅ | Limited | ❌ |
+| Generate documents | ✅ | ✅ | ✅ |
+
+## Related Documentation
+- [User Provisioning](../getting-started/user-provisioning.md) | [RBAC](../security-compliance/authorization-rbac.md)
+

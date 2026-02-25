@@ -1,0 +1,54 @@
+---
+title: "skipLogic™ Marketplace Overview"
+description: "The skipLogic™ Marketplace enables cross-tenant distribution of discovery rule packs. Lending companies can publish their skipLogic™ configurations — question sets, routing logic, rate tables, and ..."
+---
+
+
+## Overview
+
+The skipLogic™ Marketplace enables cross-tenant distribution of discovery rule packs. Lending companies can publish their skipLogic™ configurations — question sets, routing logic, rate tables, and threshold definitions — as installable packages. Other tenants can browse, preview, and install these rule packs, instantly gaining new loan program capabilities.
+
+This creates a network effect: as more lending companies contribute their expertise to the marketplace, the collective intelligence of the platform grows. It's LoanForge's app store for lending configurations.
+
+---
+
+## Key Concepts
+
+| Concept | Description |
+|---------|-------------|
+| **Rule Pack** | A packaged export of a tenant's skipLogic™ configuration for a specific loan program |
+| **Listing** | A marketplace entry with description, pricing, and preview of a rule pack |
+| **Publisher** | A tenant that exports and lists rule packs for others |
+| **Consumer** | A tenant that browses and installs rule packs |
+| **Version** | Rule packs are versioned; consumers can update to newer versions |
+
+---
+
+## Database Schema
+
+The marketplace uses five tables:
+
+- `MarketplaceListings` — Listing metadata (27 columns: title, description, pricing, publisher, version, status, etc.)
+- Supporting tables for categories, reviews, install tracking, and version history
+
+---
+
+## API Endpoints
+
+10 endpoints across browse/tenant/publisher operations:
+
+| Category | Endpoints |
+|----------|----------|
+| Browse | List all listings, get listing detail, search/filter |
+| Tenant | Install pack, view installed packs, uninstall |
+| Publisher | Create listing, update listing, publish version |
+
+---
+
+## Related Documentation
+
+- [Browsing & Installing](browsing-installing.md)
+- [Managing Installed Packs](installed-packs.md)
+- [Publishing Rule Packs](publishing.md)
+- [skipLogic™ Engine Overview](../skiplogic-engine/overview.md)
+

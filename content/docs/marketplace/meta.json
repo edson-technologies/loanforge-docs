@@ -1,0 +1,10 @@
+{
+  "title": "Marketplace",
+  "pages": [
+    "index",
+    "overview",
+    "browsing-installing",
+    "installed-packs",
+    "publishing"
+  ]
+}

@@ -1,0 +1,56 @@
+---
+title: "Pipeline & Status Management"
+description: "The pipeline provides a Kanban-style board view showing applications organized by status stage. LOs can visualize deal flow, identify bottlenecks, and manage status transitions through an intuitive..."
+---
+
+
+## Overview
+
+The pipeline provides a Kanban-style board view showing applications organized by status stage. LOs can visualize deal flow, identify bottlenecks, and manage status transitions through an intuitive drag-and-drop interface.
+
+---
+
+## Pipeline Board
+
+### Status Columns
+Each column represents a pipeline stage:
+- **New** — freshly submitted applications
+- **In Review** — LO has begun initial review
+- **Processing** — documents being collected and verified
+- **Underwriting** — formal underwriting analysis
+- **Approved** — approved, pending closing conditions
+- **Conditional** — approved with outstanding conditions
+- **Funded** — loan closed and funded
+- **Denied** — application denied
+- **Withdrawn** — borrower withdrew application
+
+### Application Cards
+Each card shows:
+- Borrower name
+- Loan amount
+- Program type
+- Days in current status
+- Condition completion percentage
+- Visual indicator for stale/at-risk deals
+
+### Pipeline Detail (`/pipeline/detail`)
+Detailed view of a specific pipeline stage with full application data, filtering, and bulk actions.
+
+---
+
+## Status Definitions (Admin Configurable)
+
+Admins can configure:
+- Status names and display order
+- Required fields before transition (e.g., must have all conditions fulfilled before "Approved")
+- Auto-transitions (e.g., all conditions fulfilled → auto-move to "Underwriting")
+- Notification triggers on status change
+
+---
+
+## Related Documentation
+
+- [Application Detail](application-detail.md) — individual application management
+- [Condition Management](pipeline-conditions.md) — condition tracking per application
+- [Dashboard](dashboard.md) — summary metrics
+

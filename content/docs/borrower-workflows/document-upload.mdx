@@ -1,0 +1,60 @@
+---
+title: "Document Upload"
+description: "Borrowers upload required documents through two channels: the borrower portal's document section, or secure token-based upload links sent by their LO. All uploads are stored in Azure Blob Storage w..."
+---
+
+
+## Overview
+
+Borrowers upload required documents through two channels: the borrower portal's document section, or secure token-based upload links sent by their LO. All uploads are stored in Azure Blob Storage with tenant-prefixed paths and processed by the AI classification pipeline.
+
+---
+
+## Upload Channels
+
+### Borrower Portal (`/documents`)
+- Drag-and-drop interface
+- Multiple file upload
+- File type validation (PDF, JPG, PNG, DOCX)
+- Size limit: 25MB per file
+- Progress indicator during upload
+
+### Secure Upload Links (`/upload/[token]`)
+- LO generates a secure, time-limited upload link
+- Link sent via email (Azure Communication Services)
+- No authentication required — the token itself is the credential
+- Scoped to specific document types
+- Expires after use or timeout
+- Server-proxied upload (no SAS tokens exposed to borrower)
+
+---
+
+## Upload Pipeline
+
+1. File uploaded → API receives multipart form data
+2. Server validates file type, size, and token (if secure upload)
+3. File stored in Azure Blob Storage: `loan-documents/\{tenantId\}/\{applicationId\}/\{filename\}`
+4. `ApplicationDocuments` record created in database
+5. AI Classification triggered: GPT-4o vision identifies document type with confidence score
+6. If linked to conditions: AI matches document to outstanding conditions
+
+---
+
+## Supported File Types
+
+| Format | Max Size | Notes |
+|--------|----------|-------|
+| PDF | 25 MB | Preferred for multi-page documents |
+| JPG/JPEG | 25 MB | Photos of documents |
+| PNG | 25 MB | Screenshots, scanned documents |
+| DOCX | 25 MB | Word documents |
+
+---
+
+## Related Documentation
+
+- [Borrower Portal](borrower-portal.md) — post-submission document management
+- [Secure Upload Links](../loan-officer-workflows/secure-uploads.md) — LO-side link generation
+- [AI Document Classification](../ai-intelligence/classification-verification.md) — automatic categorization
+- [Blob Storage Architecture](../integrations/azure-blob-storage.md) — storage structure
+
